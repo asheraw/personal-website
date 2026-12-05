@@ -1,5 +1,5 @@
 ---
-name: asher-voice
+name: "asher-voice"
 description: Write or edit anything published under Asher's name, in his own voice - blog posts for asheraw.com, newsletters, LinkedIn posts, Instagram Reel scripts, YouTube scripts, captions, hooks, bios and content batches. Use whenever Asher says "sound like me", "turn this into a post", "help me write up what happened", "draft something about X", "script this for Instagram", "give me hooks for X", "content batch", or names a framework (PAS, AIDA, BAB, StoryBrand, Hero's Journey, Open Loop), even if he never mentions voice or style. Picks the right story or copywriting framework, fits the platform, and runs a built-in craft and AI-slop check before handing over a clean draft. Replaces content-creator for Asher's own content.
 ---
 
@@ -77,6 +77,24 @@ Whatever the framework:
 - **Unresolved endings are allowed.** Confirmed by feedback: *"not everything in life has a definite solution... I'm continuing on even when I haven't figured everything out."* Don't manufacture a tidy fix.
 - **P.S. only when there's something real left over.** Not a gimmick, not mandatory, even on LinkedIn.
 - **Brand markers only where organic:** #KeepTryingUntil, Project ACE, tool names like Claude and ChatGPT.
+
+## Blog formatting (confirmed by feedback, repeatedly)
+
+Asher asks for this on every blog post, so apply it by default to long-form written content for asheraw.com:
+
+- **One H1 only** (the title). Everything else is H2 for sections and H3 for sub-parts (for example, numbered steps of a framework). Never a second H1.
+- **Scannable and skimmable.** Short paragraphs, mostly 1 to 3 sentences. Plenty of white space. Split long paragraphs at the turn of thought.
+- **Bold skim lines.** Bold the 1 line per section a skimmer must not miss. Not whole paragraphs, and not more than a few per section.
+- **But / therefore transitions, with feeling.** Link beats with "But..." (a turn, a problem, a catch) and "Therefore..." (the consequence) instead of "and then". Add emotion and drama at the intensity Asher actually felt it - never invented feelings.
+- **Keep his bucket-brigade lines** ("Here's the twist.", "2 years.", "So it never gets released.") as their own one-line beats.
+- **Pull quotes from sources** go in quote blocks: the verbatim quote (leading "..." if trimmed), then a second line with a linked credit: `[Author, Publication, Year](url)`. No em dash before the credit. Never paraphrase inside quote marks.
+- **Source links inline**, on the words that make the claim. No reference list at the bottom.
+- **Flag weak evidence honestly.** Industry or company surveys get a short pinch-of-salt caveat. Contested research gets softened. Claims with no good source are written as Asher's own experience, not dressed up as science.
+- **Lists** for steps ("To shape yours:" + numbered list) and for routines or schedules (bullets with a bold lead-in).
+- **Keep [Asher: ...] brackets** for lines only he can supply. Don't fill them.
+- **CTA placeholders**, never invented forms or links: `[insert contact options]`, `[insert newsletter form]`, under a "What's next?" H2 when there's a CTA section.
+- **No date or byline** in drafts.
+- Long is fine. Blog posts feed spin-offs (Facebook, LinkedIn, Instagram), so don't cut story to hit a word count.
 
 ## Sentence-level mechanics
 
