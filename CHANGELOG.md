@@ -11,6 +11,20 @@ picking up the project cold. For *why* something works the way it does, or what 
 
 ---
 
+## 2026-12-06 — Blog post importer: markdown article to a Studio draft
+
+- **New `scripts/import-posts.mjs`**: loads one of Asher's markdown articles into Sanity as a **draft post** (never
+  published). Built on `import-pages.mjs`, plus what posts need: `[text](url)` links, source quotes (quote line, then
+  its linked credit underneath, each as a Quote block), ``` fenced blocks as Code blocks in the "Prompt" language
+  (copy button on), an all-bold "**1. ...**" line as a Minor Heading, decoded `&#32;` / `&#91;` entities, and the
+  `[insert contact options]` / `[insert newsletter form]` placeholders swapped for the "Contact" and chosen
+  "Newsletter ..." reusable snippets. Sets title, slug, excerpt, category, tags and author; no publish date, no image.
+  Skips an existing slug; `--force` replaces only a draft, never a published post. `--dry-run` writes nothing.
+- **Used for** two drafts: "Why Your Resolutions Don't Last the Year" (Personal Development, FutureFor40s newsletter)
+  and "From Content Burnout to Content Flow" (Marketing, Content to Clients newsletter). Checked by reading the drafts
+  back from Sanity: every heading level, 9 quote pairs, 2 prompt boxes, links and the 2 snippets each are in place.
+  Featured images still to add in Studio.
+
 ## 2026-11-21 — Meta Pixel for ads retargeting + privacy page update
 
 - **New Meta Pixel "AsherAw.com" (`975936355230100`)**, created in the Asher Aw ad account for the Reels to Clients
