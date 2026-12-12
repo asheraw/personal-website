@@ -46,6 +46,14 @@ picking up the project cold. For *why* something works the way it does, or what 
 - **Preview for Pages (`openInPresentation.ts`, `sanity.config.ts`):** Pages and the Link page now get the same
   "Preview" button posts have (it was posts-only, hard-coded to `/blog/<slug>`), and Presentation knows `/<slug>` and
   `/link` map to their documents. Draft content can be previewed on the real site without publishing.
+- **Services draft, round 5:** the "See the original feedback sheets" block is now **editable in Studio**. New optional
+  Page fields **Original screenshots** (image list: add, remove, drag to reorder) and **intro text**; shows only when
+  at least one image exists, on any Page. The 26 sheets were uploaded into the draft as Sanity images and
+  `public/feedback/` was deleted; copy no longer says "unedited" (it says names are the only thing blacked out).
+  `Testimonials.tsx` now takes `note` + `sheets` props (it still adds the LinkedIn "read every recommendation" link).
+  Also added 8 anonymous comments from the live trainings (the 2020 chat captures and the 2021 "Bravo" 5-day
+  challenge) as Feedback-form cards labelled "Live training comment" (Speaking & training, Websites & marketing,
+  Consultation). No names or screenshots of those chats are used. All still in the unpublished draft.
 
 ---
 

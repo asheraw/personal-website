@@ -1,31 +1,26 @@
-// Bottom of /services: the raw feedback sheets and a link to every LinkedIn
-// recommendation. The quotes themselves are Quote Grid blocks inside each
-// service section in Studio ("Feedback form" and "LinkedIn" layouts).
-// Raw sheets live in /public/feedback.
+// Bottom of a page: a "See the original ..." toggle holding the unedited
+// screenshots, plus a link to every LinkedIn recommendation. Content comes from
+// the page's "Original screenshots" fields in Studio, so it can be added to or
+// reordered there. The quotes themselves are Quote Grid blocks in the page body.
 
-const SHEET_COUNT = 26;
 const LINKEDIN_URL = "https://www.linkedin.com/in/itsAsherAw/details/recommendations/";
 
-export function Testimonials() {
+export function Testimonials({ note, sheets }: { note?: string; sheets: { _key: string; alt?: string; url?: string }[] }) {
   return (
     <section aria-label="Original feedback" className="relative mx-auto mt-16 max-w-6xl text-center">
       <details>
         <summary className="cursor-pointer text-sm text-ivory/70 underline underline-offset-4 hover:text-ivory">
-          See the original feedback sheets
+          See the original feedback screenshots
         </summary>
-        <p className="mx-auto mt-4 max-w-xl text-sm text-ivory/60">
-          Unedited screenshots of the anonymous post-class feedback forms from my Nas Academy classes. The highlights are
-          mine; co-trainers&apos; names are blacked out.
-        </p>
+        {note && <p className="mx-auto mt-4 max-w-xl whitespace-pre-line text-sm text-ivory/60">{note}</p>}
         <div className="mt-6 columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {Array.from({ length: SHEET_COUNT }, (_, k) => {
-            const src = `/feedback/sheet-${String(k + 1).padStart(2, "0")}.png`;
-            return (
-              <a key={src} href={src} target="_blank" rel="noopener" className="mb-4 block break-inside-avoid">
-                <img src={src} alt={`Original feedback sheet ${k + 1}`} loading="lazy" className="w-full rounded border border-amber-faint bg-white" />
+          {sheets.map((s, k) =>
+            s.url ? (
+              <a key={s._key} href={s.url} target="_blank" rel="noopener" className="mb-4 block break-inside-avoid">
+                <img src={s.url} alt={s.alt || `Original feedback screenshot ${k + 1}`} loading="lazy" className="w-full rounded border border-amber-faint bg-white" />
               </a>
-            );
-          })}
+            ) : null,
+          )}
         </div>
       </details>
       <p className="mt-4 text-sm">

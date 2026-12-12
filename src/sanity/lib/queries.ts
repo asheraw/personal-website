@@ -142,6 +142,8 @@ export const PAGE_BY_SLUG_QUERY = `
     seoTitle,
     noIndex,
     heroImage,
+    feedbackSheetsNote,
+    feedbackSheets[]{_key, alt, "url": asset->url},
     body[]{
       ...,
       _type == "block" => {

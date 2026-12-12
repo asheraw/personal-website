@@ -62,6 +62,29 @@ export const pageType = defineType({
       name: 'body',
       type: 'blockContent',
     }),
+    // Shown as a "See the original ..." toggle with a link to every LinkedIn recommendation at the very
+    // bottom of the page (currently only used by /services). Leave empty and nothing shows.
+    defineField({
+      name: 'feedbackSheetsNote',
+      title: 'Original screenshots: intro text (optional)',
+      type: 'text',
+      rows: 3,
+      description: 'Short line shown above the screenshots, inside the "See the original..." toggle.',
+    }),
+    defineField({
+      name: 'feedbackSheets',
+      title: 'Original screenshots (optional)',
+      type: 'array',
+      description:
+        'Unedited screenshots (feedback sheets, comments) behind a "See the original..." toggle at the bottom of the page. Add, remove and drag to reorder.',
+      of: [
+        {
+          type: 'image',
+          options: {hotspot: false},
+          fields: [{name: 'alt', type: 'string', title: 'Alternative text'}],
+        },
+      ],
+    }),
     defineField({
       name: 'seoTitle',
       title: 'SEO title override (optional)',

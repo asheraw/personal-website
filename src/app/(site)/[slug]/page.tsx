@@ -29,6 +29,8 @@ type Page = {
   noIndex?: boolean;
   heroImage?: { asset?: { _ref: string }; alt?: string };
   body?: unknown;
+  feedbackSheetsNote?: string;
+  feedbackSheets?: { _key: string; alt?: string; url?: string }[];
 };
 
 type PageProps = {
@@ -98,7 +100,7 @@ export default async function StaticPage({ params }: PageProps) {
           </div>
         )}
       </div>
-      {page.slug === "services" && <Testimonials />}
+      {page.feedbackSheets && page.feedbackSheets.length > 0 && <Testimonials note={page.feedbackSheetsNote} sheets={page.feedbackSheets} />}
     </main>
   );
 }
