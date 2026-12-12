@@ -7,6 +7,7 @@ import { sanityFetch } from "@/sanity/lib/live";
 import { PAGE_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 import { createPostBodyComponents } from "@/components/asher/blog/portableTextComponents";
 import { extractH2Checkpoints } from "@/lib/portableText";
+import { Testimonials } from "@/components/asher/Testimonials";
 
 // A generic content page living directly at the site root
 // (asheraw.com/<slug>) -- Studio's `page` document type (pageType.ts).
@@ -97,6 +98,7 @@ export default async function StaticPage({ params }: PageProps) {
           </div>
         )}
       </div>
+      {page.slug === "services" && <Testimonials />}
     </main>
   );
 }

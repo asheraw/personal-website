@@ -11,6 +11,19 @@ picking up the project cold. For *why* something works the way it does, or what 
 
 ---
 
+## 2026-12-12 — Services page: participant feedback and LinkedIn recommendations
+
+- **New `src/components/asher/Testimonials.tsx`**, shown on `/services` only, below the Studio content. Three parts:
+  13 quotes from the anonymous post-class feedback forms (Nas Academy classes) on light "paper" cards with a yellow
+  highlight on the key phrase; a "See the original feedback sheets" toggle with the 26 unedited screenshots
+  (`public/feedback/sheet-01..26.png`, co-trainers' names already blacked out); and 5 LinkedIn recommendations
+  (Rose Mumitsi, Paulina Castañon, Hema Rajesh, Ricardo Communod, Su Lee Chong) on LinkedIn-style dark cards with
+  initials instead of photos, plus a link to the full list on LinkedIn.
+- Quotes are **verbatim, typos included**, on purpose. Content lives in the component (not Studio); edit it there.
+- Checked on localhost at desktop and phone widths: renders, no page errors, all 26 sheets load.
+
+---
+
 ## 2026-12-06 — Blog post importer: markdown article to a Studio draft
 
 - **New `scripts/import-posts.mjs`**: loads one of Asher's markdown articles into Sanity as a **draft post** (never
