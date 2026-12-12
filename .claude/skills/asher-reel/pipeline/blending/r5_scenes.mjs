@@ -1,6 +1,6 @@
 // Reel 5 "Your home address", round 2 (2026-11-17 feedback): animated GPS map, Asher emojis, blurred thoughts that sharpen as he says them.
 // Imported by reels.mjs (R[5].scenes). anim = JS body run every frame: (sc, lt, t, W) -> lt = seconds into the scene, W(re, after) = time of a spoken word.
-const AE = (n, w = 260, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="file:///D:/Work/Assets/asher-emoji/${n}.png" style="width:${w}px;height:auto;${st}">`;
+const AE = (n, w = 260, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="file:///D:/Work/Assets/asher-emoji/3D/${n}.png" style="width:${w}px;height:auto;${st}">`;
 const FE = (n, w = 200, st = "") => `<img src="file:///D:/Work/Assets/fluent-emoji/${n}_3d.png" style="width:${w}px;height:${w}px;${st}">`;
 const U = (c, s = 200, st = "") => `<span class="u" style="font-size:${s}px;${st}">${c}</span>`;
 const H = (t, st = "") => `<div class="h" style="${st}">${t}</div>`;

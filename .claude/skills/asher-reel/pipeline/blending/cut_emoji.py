@@ -1,8 +1,8 @@
 """Cut Asher's emoji sticker sheets (fake-transparent checkerboard JPEGs, white sticker outlines) into transparent PNGs.
-python cut_emoji.py -> D:/Work/Assets/asher-emoji/a{sheet}_{nn}.png + index.jpg (numbered contact sheet)"""
+python cut_emoji.py -> D:/Work/Assets/asher-emoji/3D/a{sheet}_{nn}.png + index.jpg (numbered contact sheet)"""
 import cv2, numpy as np, os
 SRC = "D:/Work/00 Resources/Photo Assets/Character Sheets/"
-OUT = "D:/Work/Assets/asher-emoji/"; os.makedirs(OUT, exist_ok=True)
+OUT = "D:/Work/Assets/asher-emoji/3D/"; os.makedirs(OUT, exist_ok=True)
 tiles = []
 for si in (1, 2, 3, 4, 5):
     im = cv2.imread(f"{SRC}Asher emoji 0{si}.jpeg"); h, w = im.shape[:2]

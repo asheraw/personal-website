@@ -3,7 +3,7 @@ import { S5 } from "./r5_scenes.mjs";
 // Series look = reel 1's café chalkboard: grey chalk = everyone else, yellow = yours. at = first spoken words of the scene (for timing).
 const FE = "file:///D:/Work/Assets/fluent-emoji/";
 export const E = (n, w = 200, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="${FE}${n}_3d.png" style="width:${w}px;height:${w}px;${st}">`;
-const AE = (n, w = 260, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="file:///D:/Work/Assets/asher-emoji/${n}.png" style="width:${w}px;height:auto;${st}">`;
+const AE = (n, w = 260, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="file:///D:/Work/Assets/asher-emoji/3D/${n}.png" style="width:${w}px;height:auto;${st}">`;
 const CUPI = (w, st = "", id = "") => `<img ${id ? `id="${id}"` : ""} src="file:///D:/Work/Assets/coffee_side.svg" style="width:${w}px;height:auto;${st}">`;
 const U = (c, s = 200, st = "", id = "") => `<span class="u" ${id ? `id="${id}"` : ""} style="font-size:${s}px;${st}">${c}</span>`;
 const H = (t, st = "", id = "") => `<div class="h" ${id ? `id="${id}"` : ""} style="${st}">${t}</div>`;
