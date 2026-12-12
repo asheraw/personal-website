@@ -18,7 +18,8 @@ picking up the project cold. For *why* something works the way it does, or what 
   highlight on the key phrase; a "See the original feedback sheets" toggle with the 26 unedited screenshots
   (`public/feedback/sheet-01..26.png`, co-trainers' names already blacked out); and 5 LinkedIn recommendations
   (Rose Mumitsi, Paulina Castañon, Hema Rajesh, Ricardo Communod, Su Lee Chong) on LinkedIn-style dark cards with
-  initials instead of photos, plus a link to the full list on LinkedIn.
+  their LinkedIn photos (`public/testimonials/`, 48px crops from Asher's screenshots) and the relationship line
+  without its date (Asher's call), plus a link to the full list on LinkedIn.
 - Quotes are **verbatim, typos included**, on purpose. Content lives in the component (not Studio); edit it there.
 - Checked on localhost at desktop and phone widths: renders, no page errors, all 26 sheets load.
 

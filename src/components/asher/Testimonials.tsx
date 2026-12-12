@@ -20,21 +20,23 @@ const FORM_QUOTES: FormQuote[] = [
   { text: "Asher was interactive and made me feel included", highlight: "made me feel included" },
 ];
 
-type Recommendation = { name: string; headline: string; meta: string; paragraphs: string[] };
+type Recommendation = { name: string; photo: string; headline: string; meta: string; paragraphs: string[] };
 
 const RECOMMENDATIONS: Recommendation[] = [
   {
     name: "Rose Mumitsi",
+    photo: "/testimonials/rose-mumitsi.png",
     headline: "Leadership Multiplication Systems Architect | I help Christian business owners and founders build teams that keep running without them | Speaker | Writer of Soul Bites for Leaders",
-    meta: "February 10, 2026, Rose was Asher's client",
+    meta: "Rose was Asher's client",
     paragraphs: [
       "It's rare to find a technical session that is as entertaining as it is incisive. Asher has a gift for making complex marketing concepts stick; his metaphor comparing ad campaigns to dating was brilliant and made the entire process immediately relatable. Beyond his superb \"radio voice\" and stage presence, Asher provides deep technical insights that help you show up with confidence. He turned our fear of advertising into a clear, actionable roadmap. I cannot recommend his sessions highly enough!",
     ],
   },
   {
     name: "Paulina Castañon",
+    photo: "/testimonials/paulina-castanon.png",
     headline: "Nómada digital y maestra de español. Dirijo un podcast educativo y comparto en LinkedIn consejos para que los profesores de español tengan éxito en sus clases y mantengan a sus alumnos a largo plazo.",
-    meta: "November 13, 2023, Paulina and Asher studied together",
+    meta: "Paulina and Asher studied together",
     paragraphs: [
       "I had the privilege of being trained by Asher Aw at NAS Academy, and I can't recommend him enough.",
       "Asher's coaching style is not only informative but also incredibly supportive. He knows how to bring out the best in his students, helping them build confidence and excel in the world of video content creation.",
@@ -43,8 +45,9 @@ const RECOMMENDATIONS: Recommendation[] = [
   },
   {
     name: "Hema Rajesh",
+    photo: "/testimonials/hema-rajesh.png",
     headline: "Digital Designer | Content Creator",
-    meta: "November 14, 2023, Hema reported to Asher directly",
+    meta: "Hema reported to Asher directly",
     paragraphs: [
       "I had the pleasure of being trained by Asher at Nas Academy. He is not only a skilled and knowledgeable trainer but also a versatile and accomplished professional. Asher has demonstrated an impressive ability to help individuals confidently create short-form video content. His expertise in areas such as video marketing, content creation, content planning, social media marketing, and personal branding coaching is truly commendable.",
       "Asher is not only a highly skilled professional but also a personable and dedicated trainer who is genuinely passionate about helping others succeed. I highly recommend Asher to anyone seeking expertise in video content creation, marketing strategy, and overall business development. He won't let you down!",
@@ -52,16 +55,18 @@ const RECOMMENDATIONS: Recommendation[] = [
   },
   {
     name: "Ricardo Communod",
+    photo: "/testimonials/ricardo-communod.png",
     headline: "APAC Marketing Leader | I turn strategy and AI into commercial impact | Building stronger teams, better decisions and smarter ways of working",
-    meta: "November 15, 2023, Ricardo and Asher studied together",
+    meta: "Ricardo and Asher studied together",
     paragraphs: [
       "Asher Aw was nothing short of a revelation in the '10x Yourself with AI' course. His expert management of lesson flow and the invaluable extra office hours he provided were life-changing. Asher's readiness to answer our every query helped us master AI concepts in ways I never thought possible. His unwavering dedication to our learning journey was nothing less than extraordinary…",
     ],
   },
   {
     name: "Su Lee Chong",
+    photo: "/testimonials/su-lee-chong.png",
     headline: "Diabetes Reversal Method",
-    meta: "August 5, 2021, Su Lee worked with Asher but they were at different companies",
+    meta: "Su Lee worked with Asher but they were at different companies",
     paragraphs: [
       "I attended a training by Asher on how to conduct live video as a way to grow our business. The training was well structured, full of valuable information that one can implement immediately. He is the go to resource in this area.",
     ],
@@ -83,10 +88,6 @@ function Highlighted({ text, highlight }: FormQuote) {
       {text.slice(i + highlight.length)}
     </>
   );
-}
-
-function initials(name: string) {
-  return name.split(" ").map((w) => w[0]).slice(0, 2).join("");
 }
 
 export function Testimonials() {
@@ -136,9 +137,7 @@ export function Testimonials() {
         {RECOMMENDATIONS.map((r) => (
           <figure key={r.name} className="rounded-lg border border-white/10 bg-[#1b1f23] p-5 text-left text-[#e9e9e9]">
             <figcaption className="flex gap-3">
-              <span aria-hidden className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#38434f] text-sm font-semibold text-white">
-                {initials(r.name)}
-              </span>
+              <img src={r.photo} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full" />
               <span className="min-w-0">
                 <span className="block font-semibold text-white">{r.name}</span>
                 <span className="block text-xs leading-5 text-white/70">{r.headline}</span>
