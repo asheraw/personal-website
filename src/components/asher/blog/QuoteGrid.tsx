@@ -55,7 +55,7 @@ export function QuoteGrid({
     return (
       <div className={`not-prose my-8 columns-1 gap-5 ${entries.length > 1 ? "sm:columns-2" : ""}`}>
         {entries.map((e) => (
-          <FeedbackCard key={e._key} text={e.quote} highlights={highlightsOf(e)} label={e.role} />
+          <FeedbackCard key={e._key} text={e.quote} highlights={highlightsOf(e)} label={e.role} name={e.name} />
         ))}
       </div>
     );

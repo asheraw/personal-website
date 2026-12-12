@@ -17,7 +17,7 @@ export function Testimonials({ note, sheets }: { note?: string; sheets: { _key: 
           {sheets.map((s, k) =>
             s.url ? (
               <a key={s._key} href={s.url} target="_blank" rel="noopener" className="mb-4 block break-inside-avoid">
-                <img src={s.url} alt={s.alt || `Original feedback screenshot ${k + 1}`} loading="lazy" className="w-full rounded border border-amber-faint bg-white" />
+                <img src={`${s.url}?w=900&auto=format`} alt={s.alt || `Original feedback screenshot ${k + 1}`} loading="lazy" className="w-full rounded border border-amber-faint bg-white" />
               </a>
             ) : null,
           )}

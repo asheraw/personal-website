@@ -11,6 +11,12 @@ picking up the project cold. For *why* something works the way it does, or what 
 
 ---
 
+## 2026-12-13 — Services page: all original screenshots in the editable list
+
+- The "See the original feedback screenshots" list (Studio draft of the Services page) now holds 115 images: the 26 Nas Academy sheets, 3 live-training chat captures, 5 Bravo day headers and 81 Bravo viewer-comment screenshots. Images are inside a closed `<details>`, so nothing loads until it is opened (verified: 0 image requests closed); once open, thumbnails use `?w=900&auto=format` (~607 KB for all 115).
+- `FeedbackCard` takes an optional `name`; the 6 chat-capture quotes in the draft now show the commenter's name. Bravo quotes stay anonymous.
+- Removed the throwaway draft-preview test page. Draft is **not** published.
+
 ## 2026-12-12 — Services page: participant feedback and LinkedIn recommendations
 
 - **New `src/components/asher/Testimonials.tsx`**, shown on `/services` only, below the Studio content. Three parts:

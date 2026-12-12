@@ -20,11 +20,11 @@ function withHighlights(text: string, highlights: string[], markClass: string): 
   );
 }
 
-export function FeedbackCard({ text, highlights = [], label }: { text: string; highlights?: string[]; label?: string }) {
+export function FeedbackCard({ text, highlights = [], label, name }: { text: string; highlights?: string[]; label?: string; name?: string }) {
   return (
     <figure className="mb-5 break-inside-avoid rounded-lg border border-black/10 bg-[#fbf8f1] p-5 text-left text-[#2a2520] shadow-sm">
       <figcaption className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[#8a8174]">
-        {label || "Anonymous · post-class feedback form"}
+        {name ? (label ? `${name} · ${label}` : name) : label || "Anonymous · post-class feedback form"}
       </figcaption>
       <blockquote className="text-[15px] leading-7">
         {withHighlights(
