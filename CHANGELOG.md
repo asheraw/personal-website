@@ -35,6 +35,9 @@ picking up the project cold. For *why* something works the way it does, or what 
   the hard-coded quote lists and `public/testimonials/` photos are gone. A single-quote Feedback form grid now spans
   the full width. **Publish the Services draft in Studio together with the next push to main**, or the live page
   will lose its quotes.
+- **Fix, Studio Pages list (`PagesOverviewTool.tsx`):** a page with unpublished changes showed twice (published copy
+  and draft as separate rows, both "asheraw.com/services"). It now fetches with the `drafts` perspective, so each
+  page is one row and opens with its draft.
 
 ---
 

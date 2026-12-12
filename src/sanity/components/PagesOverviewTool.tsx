@@ -46,8 +46,10 @@ export function PagesOverviewTool() {
   useEffect(() => {
     let cancelled = false
     Promise.all([
-      client.fetch<PageDoc[]>(`*[_type == "page"] | order(title asc){_id, title, "slug": slug.current}`),
-      client.fetch<LinkPageDoc>(`*[_type == "linkPage"][0]{_id}`),
+      // `drafts` perspective: a page with unpublished changes is one row (draft
+      // laid over the published copy, base _id), not two.
+      client.fetch<PageDoc[]>(`*[_type == "page"] | order(title asc){_id, title, "slug": slug.current}`, {}, {perspective: 'drafts'}),
+      client.fetch<LinkPageDoc>(`*[_type == "linkPage"][0]{_id}`, {}, {perspective: 'drafts'}),
     ]).then(([p, lp]) => {
       if (cancelled) return
       setPages(p)
