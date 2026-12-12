@@ -34,6 +34,10 @@ function markHintShownToday() {
 
 export type { Mode };
 
+// Story / Play switch on the homepage header, hidden for now (Asher, 2026-12). Set to true to bring it back;
+// the homepage still passes setMode and Play mode is untouched.
+const SHOW_MODE_TOGGLE = false;
+
 // Rendered once, globally, by the (site) layout (and separately, but
 // identically, by not-found.tsx). Reads mode/setMode/context from
 // SiteChromeConfig instead of taking props directly, so any page can
@@ -96,7 +100,7 @@ export function SiteHeader() {
               <span className="font-display text-xl font-semibold tracking-tight text-ivory" style={{ letterSpacing: "-0.01em" }}>Asher <span className="text-spotlight">Aw</span></span>
               <span className="hidden font-mono-stage text-[10px] uppercase tracking-[0.3em] text-stone/70 sm:inline-block">Actor · Coach · Storyteller</span>
             </a>
-            {setMode && (
+            {SHOW_MODE_TOGGLE && setMode && (
               <div className="hidden sm:flex items-center rounded-full border border-amber-faint bg-stage/40 p-0.5">
                 <button type="button" onClick={() => setMode("story")} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-stage text-[10px] uppercase tracking-[0.18em] transition-all", mode === "story" ? "bg-spotlight text-stage" : "text-stone/70 hover:text-ivory")} aria-pressed={mode === "story"}>
                   <BookOpen size={11} /> Story
