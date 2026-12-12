@@ -3,16 +3,19 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { urlFor } from "@/sanity/lib/image";
+import { FeedbackCard, LinkedInCard } from "@/components/asher/TestimonialCards";
 
 export type QuoteEntry = {
   _key: string;
   photo?: { asset?: { _ref: string }; alt?: string };
-  name: string;
+  name?: string;
   role?: string;
   quote: string;
+  // Exact phrases to colour, one per line ("Feedback form" and "LinkedIn" layouts only).
+  highlight?: string;
 };
 
-export type QuoteGridLayout = "cards" | "spotlight" | "minimal";
+export type QuoteGridLayout = "cards" | "spotlight" | "minimal" | "feedback" | "linkedin";
 export type QuoteGridWeight = "regular" | "bold";
 export type QuoteGridSize = "regular" | "small";
 
@@ -48,7 +51,36 @@ export function QuoteGrid({
   if (!entries?.length) return null;
   if (layout === "spotlight") return <SpotlightLayout entries={entries} weight={weight} size={size} />;
   if (layout === "minimal") return <MinimalLayout entries={entries} weight={weight} size={size} />;
+  if (layout === "feedback") {
+    return (
+      <div className="not-prose my-8 columns-1 gap-5 sm:columns-2">
+        {entries.map((e) => (
+          <FeedbackCard key={e._key} text={e.quote} highlights={highlightsOf(e)} label={e.role} />
+        ))}
+      </div>
+    );
+  }
+  if (layout === "linkedin") {
+    return (
+      <div className="not-prose my-8 grid gap-5">
+        {entries.map((e) => (
+          <LinkedInCard
+            key={e._key}
+            photo={<Avatar entry={e} size={48} />}
+            name={e.name ?? ""}
+            headline={e.role}
+            text={e.quote}
+            highlights={highlightsOf(e)}
+          />
+        ))}
+      </div>
+    );
+  }
   return <CardsLayout entries={entries} weight={weight} size={size} />;
+}
+
+function highlightsOf(entry: QuoteEntry) {
+  return (entry.highlight ?? "").split("\n");
 }
 
 // A photo, or (when none was added) a circle with the person's initial --
@@ -69,7 +101,7 @@ function Avatar({ entry, size }: { entry: QuoteEntry; size: number }) {
   return (
     <Image
       src={urlFor(entry.photo).width(size * 2).height(size * 2).fit("crop").url()}
-      alt={entry.photo.alt ?? entry.name}
+      alt={entry.photo.alt ?? entry.name ?? ""}
       width={size}
       height={size}
       className="shrink-0 rounded-full border border-amber-faint object-cover"

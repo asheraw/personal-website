@@ -497,6 +497,8 @@ export const blockContentType = defineType({
               {title: 'Cards (grid of bordered cards)', value: 'cards'},
               {title: 'Spotlight (alternating rows, larger type)', value: 'spotlight'},
               {title: 'Minimal (clean divided list, pull-quote style)', value: 'minimal'},
+              {title: 'Feedback form (anonymous paper cards, highlighter)', value: 'feedback'},
+              {title: 'LinkedIn (recommendation cards)', value: 'linkedin'},
             ],
           },
           initialValue: 'cards',
@@ -550,24 +552,50 @@ export const blockContentType = defineType({
                     defineField({name: 'alt', type: 'string', title: 'Alternative text'}),
                   ],
                 }),
-                defineField({name: 'name', title: 'Name', type: 'string', validation: (rule) => rule.required()}),
+                defineField({
+                  name: 'name',
+                  title: 'Name',
+                  type: 'string',
+                  description: 'Leave blank only for an anonymous quote in the Feedback form layout.',
+                  // Required everywhere except the Feedback form layout. The layout lives on the
+                  // Quote Grid block two levels up, so find that block by its key in the document.
+                  validation: (rule) =>
+                    rule.custom((name, context) => {
+                      if (name) return true
+                      const blockKey = (context.path?.[1] as {_key?: string} | undefined)?._key
+                      const block = Object.values(context.document ?? {})
+                        .flatMap((v) => (Array.isArray(v) ? v : []))
+                        .find((b) => (b as {_key?: string})?._key === blockKey) as {layout?: string} | undefined
+                      return !block || block.layout === 'feedback' ? true : 'Add a name (only the Feedback form layout can be anonymous).'
+                    }),
+                }),
                 defineField({
                   name: 'role',
                   title: 'Role / context (optional)',
                   type: 'string',
-                  description: 'Shown under the name, e.g. "Workshop attendee" or "Friend since college".',
+                  description:
+                    'Shown under the name, e.g. "Workshop attendee" or "Friend since college". LinkedIn layout: their LinkedIn headline. Feedback form layout: replaces the small "Anonymous · post-class feedback form" label.',
                 }),
                 defineField({
                   name: 'quote',
                   title: 'Quote',
                   type: 'text',
                   rows: 3,
+                  description: 'LinkedIn layout: leave a blank line between paragraphs.',
                   validation: (rule) => rule.required(),
+                }),
+                defineField({
+                  name: 'highlight',
+                  title: 'Highlight (optional)',
+                  type: 'text',
+                  rows: 2,
+                  description:
+                    'Words to colour so they stand out, copied exactly from the quote, one phrase per line. Used by the Feedback form and LinkedIn layouts.',
                 }),
               ],
               preview: {
                 select: {name: 'name', quote: 'quote', media: 'photo'},
-                prepare: ({name, quote, media}) => ({title: name || 'Untitled', subtitle: quote, media}),
+                prepare: ({name, quote, media}) => ({title: name || 'Anonymous', subtitle: quote, media}),
               },
             }),
           ],
@@ -578,7 +606,8 @@ export const blockContentType = defineType({
         select: {entries: 'entries', layout: 'layout'},
         prepare: ({entries, layout}) => {
           const count = (entries as unknown[] | undefined)?.length ?? 0
-          const layoutLabel = layout === 'spotlight' ? 'Spotlight' : layout === 'minimal' ? 'Minimal' : 'Cards'
+          const layoutLabel =
+            {spotlight: 'Spotlight', minimal: 'Minimal', feedback: 'Feedback form', linkedin: 'LinkedIn'}[layout as string] ?? 'Cards'
           // `as any` (not flagged by this project's no-explicit-any rule --
           // that only catches explicit `: any` annotations, not casts): the
           // real type is PreviewValue['media'], which only allows React

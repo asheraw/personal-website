@@ -1,6 +1,9 @@
+import { FeedbackCard, LinkedInCard } from "@/components/asher/TestimonialCards";
+
 // Testimonials for /services: anonymous post-class feedback-form answers
 // (Nas Academy classes) and LinkedIn recommendations. Quotes are verbatim,
-// typos included -- don't tidy them. Raw sheets live in /public/feedback.
+// typos included -- don't tidy them. Highlights follow Asher's own marks on
+// the original screenshots. Raw sheets live in /public/feedback.
 
 type FormQuote = { text: string; highlight: string };
 
@@ -20,75 +23,48 @@ const FORM_QUOTES: FormQuote[] = [
   { text: "Asher was interactive and made me feel included", highlight: "made me feel included" },
 ];
 
-type Recommendation = { name: string; photo: string; headline: string; meta: string; paragraphs: string[] };
+type Recommendation = { name: string; photo: string; headline: string; text: string; highlights: string[] };
 
 const RECOMMENDATIONS: Recommendation[] = [
   {
     name: "Rose Mumitsi",
-    photo: "/testimonials/rose-mumitsi.png",
+    photo: "/testimonials/rose-mumitsi.jpg",
     headline: "Leadership Multiplication Systems Architect | I help Christian business owners and founders build teams that keep running without them | Speaker | Writer of Soul Bites for Leaders",
-    meta: "Rose was Asher's client",
-    paragraphs: [
-      "It's rare to find a technical session that is as entertaining as it is incisive. Asher has a gift for making complex marketing concepts stick; his metaphor comparing ad campaigns to dating was brilliant and made the entire process immediately relatable. Beyond his superb \"radio voice\" and stage presence, Asher provides deep technical insights that help you show up with confidence. He turned our fear of advertising into a clear, actionable roadmap. I cannot recommend his sessions highly enough!",
-    ],
+    text: "It's rare to find a technical session that is as entertaining as it is incisive. Asher has a gift for making complex marketing concepts stick; his metaphor comparing ad campaigns to dating was brilliant and made the entire process immediately relatable. Beyond his superb \"radio voice\" and stage presence, Asher provides deep technical insights that help you show up with confidence. He turned our fear of advertising into a clear, actionable roadmap. I cannot recommend his sessions highly enough!",
+    highlights: ["made the entire process immediately relatable", "deep technical insights that help you show up with confidence"],
   },
   {
     name: "Paulina Castañon",
-    photo: "/testimonials/paulina-castanon.png",
+    photo: "/testimonials/paulina-castanon.jpg",
     headline: "Nómada digital y maestra de español. Dirijo un podcast educativo y comparto en LinkedIn consejos para que los profesores de español tengan éxito en sus clases y mantengan a sus alumnos a largo plazo.",
-    meta: "Paulina and Asher studied together",
-    paragraphs: [
-      "I had the privilege of being trained by Asher Aw at NAS Academy, and I can't recommend him enough.",
-      "Asher's coaching style is not only informative but also incredibly supportive. He knows how to bring out the best in his students, helping them build confidence and excel in the world of video content creation.",
-      "If you're looking to upskill in creating engaging video content or need guidance on how to make the most out of your smartphone for this purpose, Asher is the person you should turn to. His expertise is unmatched, and his training can be a game-changer for anyone in the field of public speaking and coaching. Asher Aw is simply the best in the business, plus he is also funny and a great singer!!!",
-    ],
+    text: "I had the privilege of being trained by Asher Aw at NAS Academy, and I can't recommend him enough.\n\nAsher's coaching style is not only informative but also incredibly supportive. He knows how to bring out the best in his students, helping them build confidence and excel in the world of video content creation.\n\nIf you're looking to upskill in creating engaging video content or need guidance on how to make the most out of your smartphone for this purpose, Asher is the person you should turn to. His expertise is unmatched, and his training can be a game-changer for anyone in the field of public speaking and coaching. Asher Aw is simply the best in the business, plus he is also funny and a great singer!!!",
+    highlights: ["coaching style is not only informative but also incredibly supportive", "bring out the best in his students, helping them build confidence and excel in the world of video content creation", "his training can be a game-changer"],
   },
   {
     name: "Hema Rajesh",
-    photo: "/testimonials/hema-rajesh.png",
+    photo: "/testimonials/hema-rajesh.jpg",
     headline: "Digital Designer | Content Creator",
-    meta: "Hema reported to Asher directly",
-    paragraphs: [
-      "I had the pleasure of being trained by Asher at Nas Academy. He is not only a skilled and knowledgeable trainer but also a versatile and accomplished professional. Asher has demonstrated an impressive ability to help individuals confidently create short-form video content. His expertise in areas such as video marketing, content creation, content planning, social media marketing, and personal branding coaching is truly commendable.",
-      "Asher is not only a highly skilled professional but also a personable and dedicated trainer who is genuinely passionate about helping others succeed. I highly recommend Asher to anyone seeking expertise in video content creation, marketing strategy, and overall business development. He won't let you down!",
-    ],
+    text: "I had the pleasure of being trained by Asher at Nas Academy. He is not only a skilled and knowledgeable trainer but also a versatile and accomplished professional. Asher has demonstrated an impressive ability to help individuals confidently create short-form video content. His expertise in areas such as video marketing, content creation, content planning, social media marketing, and personal branding coaching is truly commendable.\n\nAsher is not only a highly skilled professional but also a personable and dedicated trainer who is genuinely passionate about helping others succeed. I highly recommend Asher to anyone seeking expertise in video content creation, marketing strategy, and overall business development. He won't let you down!",
+    highlights: ["a skilled and knowledgeable trainer but also a versatile and accomplished professional", "a personable and dedicated trainer", "genuinely passionate about helping others succeed"],
   },
   {
     name: "Ricardo Communod",
-    photo: "/testimonials/ricardo-communod.png",
+    photo: "/testimonials/ricardo-communod.jpg",
     headline: "APAC Marketing Leader | I turn strategy and AI into commercial impact | Building stronger teams, better decisions and smarter ways of working",
-    meta: "Ricardo and Asher studied together",
-    paragraphs: [
-      "Asher Aw was nothing short of a revelation in the '10x Yourself with AI' course. His expert management of lesson flow and the invaluable extra office hours he provided were life-changing. Asher's readiness to answer our every query helped us master AI concepts in ways I never thought possible. His unwavering dedication to our learning journey was nothing less than extraordinary…",
-    ],
+    text: "Asher Aw was nothing short of a revelation in the '10x Yourself with AI' course. His expert management of lesson flow and the invaluable extra office hours he provided were life-changing. Asher's readiness to answer our every query helped us master AI concepts in ways I never thought possible. His unwavering dedication to our learning journey was nothing less than extraordinary…",
+    highlights: ["management of lesson flow and the invaluable extra office hours he provided were life-changing", "unwavering dedication to our learning journey was nothing less than extraordinary"],
   },
   {
     name: "Su Lee Chong",
-    photo: "/testimonials/su-lee-chong.png",
+    photo: "/testimonials/su-lee-chong.jpg",
     headline: "Diabetes Reversal Method",
-    meta: "Su Lee worked with Asher but they were at different companies",
-    paragraphs: [
-      "I attended a training by Asher on how to conduct live video as a way to grow our business. The training was well structured, full of valuable information that one can implement immediately. He is the go to resource in this area.",
-    ],
+    text: "I attended a training by Asher on how to conduct live video as a way to grow our business. The training was well structured, full of valuable information that one can implement immediately. He is the go to resource in this area.",
+    highlights: [],
   },
 ];
 
 const SHEET_COUNT = 26;
 const LINKEDIN_URL = "https://www.linkedin.com/in/itsAsherAw/details/recommendations/";
-
-function Highlighted({ text, highlight }: FormQuote) {
-  const i = text.indexOf(highlight);
-  if (i < 0) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, i)}
-      <mark className="rounded-sm bg-[linear-gradient(transparent_40%,rgba(250,214,60,0.75)_40%,rgba(250,214,60,0.75)_92%,transparent_92%)] px-0.5 text-inherit">
-        {highlight}
-      </mark>
-      {text.slice(i + highlight.length)}
-    </>
-  );
-}
 
 export function Testimonials() {
   return (
@@ -102,14 +78,7 @@ export function Testimonials() {
 
       <div className="mt-10 columns-1 gap-5 sm:columns-2 lg:columns-3">
         {FORM_QUOTES.map((q) => (
-          <figure key={q.text} className="mb-5 break-inside-avoid rounded-lg border border-black/10 bg-[#fbf8f1] p-5 text-[#2a2520] shadow-sm">
-            <figcaption className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[#8a8174]">
-              Anonymous · post-class feedback form
-            </figcaption>
-            <blockquote className="text-[15px] leading-7">
-              <Highlighted {...q} />
-            </blockquote>
-          </figure>
+          <FeedbackCard key={q.text} text={q.text} highlights={[q.highlight]} />
         ))}
       </div>
 
@@ -135,21 +104,14 @@ export function Testimonials() {
       <h3 className="mt-20 text-center font-display text-2xl font-semibold text-ivory sm:text-3xl">LinkedIn recommendations</h3>
       <div className="mt-8 grid gap-5 md:grid-cols-2">
         {RECOMMENDATIONS.map((r) => (
-          <figure key={r.name} className="rounded-lg border border-white/10 bg-[#1b1f23] p-5 text-left text-[#e9e9e9]">
-            <figcaption className="flex gap-3">
-              <img src={r.photo} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full" />
-              <span className="min-w-0">
-                <span className="block font-semibold text-white">{r.name}</span>
-                <span className="block text-xs leading-5 text-white/70">{r.headline}</span>
-                <span className="block text-xs leading-5 text-white/50">{r.meta}</span>
-              </span>
-            </figcaption>
-            <blockquote className="mt-4 space-y-3 text-sm leading-6">
-              {r.paragraphs.map((p) => (
-                <p key={p.slice(0, 40)}>{p}</p>
-              ))}
-            </blockquote>
-          </figure>
+          <LinkedInCard
+            key={r.name}
+            name={r.name}
+            headline={r.headline}
+            text={r.text}
+            highlights={r.highlights}
+            photo={<img src={r.photo} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-full" />}
+          />
         ))}
       </div>
       <p className="mt-6 text-center text-sm">

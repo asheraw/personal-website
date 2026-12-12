@@ -22,6 +22,12 @@ picking up the project cold. For *why* something works the way it does, or what 
   without its date (Asher's call), plus a link to the full list on LinkedIn.
 - Quotes are **verbatim, typos included**, on purpose. Content lives in the component (not Studio); edit it there.
 - Checked on localhost at desktop and phone widths: renders, no page errors, all 26 sheets load.
+- **Same day, round 2:** LinkedIn cards lose the relationship/date line (it read oddly, e.g. "studied together" for a
+  student), get Asher's original highlights as yellow text, and use his 400px photos (`public/testimonials/*.jpg`).
+  The two card looks now live in `src/components/asher/TestimonialCards.tsx` and are also two new **Quote Grid**
+  layouts for posts: **Feedback form** (anonymous paper cards; Name may be left blank for this layout only, Role
+  replaces the small label) and **LinkedIn** (Role = headline, blank line between paragraphs). New per-quote
+  **Highlight** field: exact phrases to colour, one per line. Checked on a throwaway test page, since removed.
 
 ---
 
