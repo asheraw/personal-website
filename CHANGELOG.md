@@ -38,6 +38,14 @@ picking up the project cold. For *why* something works the way it does, or what 
 - **Fix, Studio Pages list (`PagesOverviewTool.tsx`):** a page with unpublished changes showed twice (published copy
   and draft as separate rows, both "asheraw.com/services"). It now fetches with the `drafts` perspective, so each
   page is one row and opens with its draft.
+- **Services draft, round 4** (still the unpublished `drafts.page-services`): added a "past clients" bullet list under
+  Websites & marketing -- names only, deliberately **not links** (their sites are stale or they've moved providers) --
+  and, under Acting on stage, an intro line plus a Data Grid of 23 church-production recordings (Year / Production /
+  "Watch on YouTube", links open in a new tab). Data Grid chosen over Accordion because an Accordion's content can't
+  hold a Data Grid; it can be swapped for an Accordion Group of links if the 23 rows feel long.
+- **Preview for Pages (`openInPresentation.ts`, `sanity.config.ts`):** Pages and the Link page now get the same
+  "Preview" button posts have (it was posts-only, hard-coded to `/blog/<slug>`), and Presentation knows `/<slug>` and
+  `/link` map to their documents. Draft content can be previewed on the real site without publishing.
 
 ---
 

@@ -16,13 +16,15 @@ export const openInPresentationAction: DocumentActionComponent = (props: Documen
   const slug = (props.draft as {slug?: {current?: string}} | null)?.slug?.current
     ?? (props.published as {slug?: {current?: string}} | null)?.slug?.current
 
-  if (!slug) return null
+  // Posts live under /blog, standalone Pages at the site root, the Link page at /link.
+  const previewPath =
+    props.type === 'linkPage' ? '/link' : props.type === 'page' ? (slug ? `/${slug}` : null) : slug ? `/blog/${slug}` : null
+  if (!previewPath) return null
 
   return {
     label: 'Preview',
     icon: EyeOpenIcon,
     onHandle: () => {
-      const previewPath = `/blog/${slug}`
       window.open(`/studio/presentation?preview=${encodeURIComponent(previewPath)}`, '_blank')
       props.onComplete()
     },

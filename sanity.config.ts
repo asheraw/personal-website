@@ -79,6 +79,11 @@ export default defineConfig({
           (action as {action?: string}).action === 'delete' ? withCategoryDeleteGuard(action) : action
         )
       }
+      // Pages and the Link page get the same Preview button as posts, so a draft can be
+      // seen on the real site before publishing.
+      if (context.schemaType === 'page' || context.schemaType === 'linkPage') {
+        return [prev[0], openInPresentationAction, ...prev.slice(1)]
+      }
       if (context.schemaType !== 'post') return prev
       // Sanity's own built-in "Schedule publish" action (id: 'schedule')
       // requires the paid Scheduled Publishing add-on -- clicking it
@@ -140,6 +145,11 @@ export default defineConfig({
           {
             route: '/blog/:slug',
             filter: `_type == "post" && slug.current == $slug`,
+          },
+          {route: '/link', filter: `_type == "linkPage"`},
+          {
+            route: '/:slug',
+            filter: `_type == "page" && slug.current == $slug`,
           },
         ]),
         // No `locations` resolver on purpose (removed 2026-09-23): it drove
