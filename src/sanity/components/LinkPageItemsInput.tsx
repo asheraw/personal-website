@@ -17,8 +17,10 @@ type LinkItem = {
   _key: string
   _type: 'linkItem'
   image?: {_type: 'image'; asset?: {_type: 'reference'; _ref: string}; alt?: string; crop?: ImageCrop}
-  linkType: 'post' | 'external'
+  linkType: 'post' | 'page' | 'external'
   post?: {_type: 'reference'; _ref: string}
+  page?: {_type: 'reference'; _ref: string}
+  label?: string
   externalUrl?: string
   pinned?: boolean
 }
@@ -39,6 +41,7 @@ function imageFrom(assetId: string, alt?: string): LinkItem['image'] {
 // What still stops this card from showing on the live page (the same two things it checks).
 function problem(item: LinkItem): string | null {
   if (item.linkType === 'post' && !item.post?._ref) return 'No post'
+  if (item.linkType === 'page' && !item.page?._ref) return 'No page'
   if (item.linkType === 'external' && !item.externalUrl) return 'No URL'
   if (!item.image?.asset?._ref) return 'No image'
   return null
@@ -95,18 +98,20 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
   const [overKey, setOverKey] = useState<string | null>(null)
   const [postSearch, setPostSearch] = useState('')
   const [postResults, setPostResults] = useState<PostRow[]>([])
+  const [pageList, setPageList] = useState<PostRow[]>([])
   const [uploading, setUploading] = useState(false)
   const [libraryOpen, setLibraryOpen] = useState(false)
   const [cropOpen, setCropOpen] = useState(false)
+  const editing = items.find((i) => i._key === editingKey) ?? null
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    const refIds = items.filter((i) => i.linkType === 'post' && i.post?._ref).map((i) => i.post!._ref)
+    const refIds = items.map((i) => (i.linkType === 'post' ? i.post?._ref : i.linkType === 'page' ? i.page?._ref : undefined)).filter(Boolean)
     if (refIds.length === 0) return
     client
       .fetch<PostRow[]>(`*[_id in $ids]${POST_FIELDS}`, {ids: refIds})
       .then((rows) => setPosts(Object.fromEntries(rows.map((r) => [r._id, r]))))
-  }, [JSON.stringify(items.map((i) => i.post?._ref))])
+  }, [JSON.stringify(items.map((i) => i.post?._ref ?? i.page?._ref))])
 
   // Empty search box lists the newest posts, so the usual pick needs no typing.
   useEffect(() => {
@@ -124,6 +129,13 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
     }, 250)
     return () => clearTimeout(handle)
   }, [postSearch, editingKey, client])
+
+  useEffect(() => {
+    if (editing?.linkType !== 'page') return
+    client
+      .fetch<PostRow[]>(`*[_type == "page" && !(_id in path("drafts.**")) && defined(slug.current)] | order(title asc)${POST_FIELDS}`)
+      .then(setPageList)
+  }, [editing?.linkType, client])
 
   function patchItems(next: LinkItem[]) {
     onChange(set(next))
@@ -192,11 +204,12 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
   }
 
   function tileLabel(item: LinkItem): string {
+    if (item.label?.trim()) return item.label.trim()
     if (item.linkType === 'external') return item.externalUrl || 'No URL set'
+    if (item.linkType === 'page') return (item.page?._ref && posts[item.page._ref]?.title) || 'No page picked'
     return (item.post?._ref && posts[item.post._ref]?.title) || 'No post picked'
   }
 
-  const editing = items.find((i) => i._key === editingKey) ?? null
   const loose = items.filter((i) => !i.pinned)
   const looseIndex = editing ? loose.findIndex((i) => i._key === editing._key) : -1
   const pinnedCount = items.length - loose.length
@@ -371,11 +384,12 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
                       fontSize={1}
                       value={editing.linkType}
                       onChange={(e) => {
-                        const linkType = e.currentTarget.value as 'post' | 'external'
+                        const linkType = e.currentTarget.value as LinkItem['linkType']
                         updateItem(editing._key, (i) => ({...i, linkType}))
                       }}
                     >
                       <option value="post">A post on this site</option>
+                      <option value="page">A page on this site</option>
                       <option value="external">An external URL</option>
                     </Select>
                     {editing.linkType === 'post' ? (
@@ -406,6 +420,30 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
                           ))}
                         </Stack>
                       </Stack>
+                    ) : editing.linkType === 'page' ? (
+                      <Stack space={1}>
+                        <Text size={1}>{(editing.page?._ref && posts[editing.page._ref]?.title) || 'No page picked'}</Text>
+                        {pageList.length === 0 && (
+                          <Text size={0} muted>
+                            No published pages yet. Publish the page first, then it appears here.
+                          </Text>
+                        )}
+                        {pageList.map((p) => (
+                          <Button
+                            key={p._id}
+                            text={p.title}
+                            mode="bleed"
+                            fontSize={1}
+                            padding={2}
+                            selected={editing.page?._ref === p._id}
+                            justify="flex-start"
+                            onClick={() => {
+                              setPosts((prev) => ({...prev, [p._id]: p}))
+                              updateItem(editing._key, (i) => ({...i, page: {_type: 'reference', _ref: p._id}}))
+                            }}
+                          />
+                        ))}
+                      </Stack>
                     ) : (
                       <TextInput
                         fontSize={1}
@@ -417,6 +455,22 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
                         }}
                       />
                     )}
+                  </Stack>
+
+                  <Stack space={2}>
+                    <Text size={1} weight="semibold">
+                      Card text
+                    </Text>
+                    <TextInput
+                      fontSize={1}
+                      placeholder={editing.linkType === 'external' ? 'Words on the card (optional)' : 'Blank = the title'}
+                      aria-label="Card text"
+                      value={editing.label ?? ''}
+                      onChange={(e) => {
+                        const label = e.currentTarget.value
+                        updateItem(editing._key, (i) => (label ? {...i, label} : {...i, label: undefined}))
+                      }}
+                    />
                   </Stack>
 
                   <Stack space={2}>

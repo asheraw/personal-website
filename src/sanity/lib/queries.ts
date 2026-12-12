@@ -108,6 +108,8 @@ export const LINK_PAGE_QUERY = `
       "imageAlt": coalesce(image.alt, *[_type == "imageAssetAlt" && assetId == ^.image.asset._ref][0].altText),
       linkType,
       "post": select(!defined(post->trashedAt) => post->{title, "slug": slug.current}),
+      "page": page->{title, "slug": slug.current},
+      label,
       externalUrl
     }
   }

@@ -22,8 +22,10 @@ type LinkItem = {
   _key: string;
   image?: { asset?: { _ref: string }; crop?: unknown };
   imageAlt?: string;
-  linkType: "post" | "external";
+  linkType: "post" | "page" | "external";
   post?: { title?: string; slug?: string };
+  page?: { title?: string; slug?: string };
+  label?: string;
   externalUrl?: string;
 };
 
@@ -56,8 +58,10 @@ function tileUrl(image: NonNullable<LinkItem["image"]>): string {
 // internal card; an external card (no document to pull a title from) just
 // shows the image with no overlay text.
 function resolveCard(item: LinkItem): { href: string; label: string | null; external: boolean } | null {
-  if (item.linkType === "external" && item.externalUrl) return { href: item.externalUrl, label: null, external: true };
-  if (item.linkType === "post" && item.post?.slug) return { href: `/blog/${item.post.slug}`, label: item.post.title ?? null, external: false };
+  const custom = item.label?.trim() || null;
+  if (item.linkType === "external" && item.externalUrl) return { href: item.externalUrl, label: custom, external: true };
+  if (item.linkType === "page" && item.page?.slug) return { href: `/${item.page.slug}`, label: custom ?? item.page.title ?? null, external: false };
+  if (item.linkType === "post" && item.post?.slug) return { href: `/blog/${item.post.slug}`, label: custom ?? item.post.title ?? null, external: false };
   return null;
 }
 

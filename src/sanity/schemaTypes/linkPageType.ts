@@ -68,6 +68,7 @@ export const linkPageType = defineType({
               options: {
                 list: [
                   {title: 'A post on this site', value: 'post'},
+                  {title: 'A page on this site (e.g. Services)', value: 'page'},
                   {title: 'An external URL', value: 'external'},
                 ],
                 layout: 'radio',
@@ -89,6 +90,26 @@ export const linkPageType = defineType({
                 }),
             }),
             defineField({
+              name: 'page',
+              title: 'Page',
+              type: 'reference',
+              to: [{type: 'page'}],
+              description: 'Only published pages can be picked.',
+              hidden: ({parent}) => (parent as {linkType?: string})?.linkType !== 'page',
+              validation: (rule) =>
+                rule.custom((value, context) => {
+                  const parent = context.parent as {linkType?: string} | undefined
+                  if (parent?.linkType === 'page' && !value) return 'Pick a page, or switch "Links to" to something else.'
+                  return true
+                }),
+            }),
+            defineField({
+              name: 'label',
+              title: 'Card text (optional)',
+              type: 'string',
+              description: 'The words shown on the card. Blank uses the post or page title; external links then show no text.',
+            }),
+            defineField({
               name: 'externalUrl',
               title: 'External URL',
               type: 'url',
@@ -104,10 +125,10 @@ export const linkPageType = defineType({
             defineField({name: 'pinned', title: 'Pinned in place', type: 'boolean'}),
           ],
           preview: {
-            select: {media: 'image', postTitle: 'post.title', linkType: 'linkType', externalUrl: 'externalUrl'},
-            prepare: ({media, postTitle, linkType, externalUrl}) => ({
-              title: linkType === 'external' ? externalUrl || 'No URL set' : postTitle || 'No post picked',
-              subtitle: linkType === 'external' ? 'External link' : 'Post on this site',
+            select: {media: 'image', postTitle: 'post.title', pageTitle: 'page.title', label: 'label', linkType: 'linkType', externalUrl: 'externalUrl'},
+            prepare: ({media, postTitle, pageTitle, label, linkType, externalUrl}) => ({
+              title: label || (linkType === 'external' ? externalUrl || 'No URL set' : linkType === 'page' ? pageTitle || 'No page picked' : postTitle || 'No post picked'),
+              subtitle: linkType === 'external' ? 'External link' : linkType === 'page' ? 'Page on this site' : 'Post on this site',
               media,
             }),
           },
