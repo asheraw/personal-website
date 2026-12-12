@@ -28,6 +28,13 @@ picking up the project cold. For *why* something works the way it does, or what 
   layouts for posts: **Feedback form** (anonymous paper cards; Name may be left blank for this layout only, Role
   replaces the small label) and **LinkedIn** (Role = headline, blank line between paragraphs). New per-quote
   **Highlight** field: exact phrases to colour, one per line. Checked on a throwaway test page, since removed.
+- **Round 3:** the quotes moved into the services page content itself, as Quote Grid blocks under the section they
+  prove (Coaching, Websites & marketing, Speaking & training, Acting on camera, Consultation) -- written to a Studio
+  **draft** of the Services page (`drafts.page-services`), not published; LinkedIn photos uploaded as Sanity images.
+  The bottom-of-page block now only holds the "See the original feedback sheets" toggle and the LinkedIn link, and
+  the hard-coded quote lists and `public/testimonials/` photos are gone. A single-quote Feedback form grid now spans
+  the full width. **Publish the Services draft in Studio together with the next push to main**, or the live page
+  will lose its quotes.
 
 ---
 
