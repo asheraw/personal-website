@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { PortableText } from "@portabletext/react";
+import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { PAGE_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 import { postBodyComponents } from "@/components/asher/blog/portableTextComponents";
@@ -23,6 +25,7 @@ type Page = {
   excerpt?: string;
   seoTitle?: string;
   noIndex?: boolean;
+  heroImage?: { asset?: { _ref: string }; alt?: string };
   body?: unknown;
 };
 
@@ -70,7 +73,18 @@ export default async function StaticPage({ params }: PageProps) {
         style={{ background: "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(240,184,101,0.12) 0%, transparent 60%)" }}
       />
       <div className="relative mx-auto max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl">
+        {page.heroImage?.asset && (
+          <Image
+            src={urlFor(page.heroImage).width(1600).url()}
+            alt={page.heroImage.alt || page.title}
+            width={1600}
+            height={900}
+            priority
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="h-auto w-full rounded-2xl border border-amber-faint"
+          />
+        )}
+        <h1 className={page.heroImage?.asset ? "sr-only" : "font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl"}>
           {page.title}
         </h1>
         {Array.isArray(page.body) && page.body.length > 0 && (

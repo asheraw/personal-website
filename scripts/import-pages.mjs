@@ -18,12 +18,14 @@
 // Pass --force only when you really want the markdown file to win.
 //
 // Frontmatter: title, slug, excerpt (all plain `key: "value"` lines);
-// optional seoTitle and noIndex (true/false). Body is simple markdown:
+// optional seoTitle and noIndex (true/false), and heroImage (a file path, uploaded
+// as the page's top image) with heroAlt. A line `[insert contact options]` drops in the
+// Contact reusable snippet (WhatsApp / Email / Send a message). Body is simple markdown:
 // ## headings, **bold**, *italic*, - bullets, 1. numbered, > quotes, ---.
 
 import { createClient } from "@sanity/client";
 import { config as loadEnv } from "dotenv";
-import { readFileSync, readdirSync } from "node:fs";
+import { createReadStream, readFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -183,6 +185,19 @@ async function main() {
     }
 
     const blocks = markdownToBlocks(body);
+    if (!DRY_RUN) {
+      const contact = await client.fetch(`*[_type == "snippet" && title == "Contact" && !(_id in path("drafts.**"))][0]._id`);
+      blocks.forEach((b, n) => {
+        if (b._type === "block" && b.children?.length === 1 && /^\[insert contact options\]$/i.test(b.children[0].text) && contact) {
+          blocks[n] = { _type: "snippetRef", _key: key(), snippet: { _type: "reference", _ref: contact } };
+        }
+      });
+    }
+    let heroImage;
+    if (data.heroImage && !DRY_RUN) {
+      const asset = await client.assets.upload("image", createReadStream(data.heroImage), { filename: path.basename(data.heroImage) });
+      heroImage = { _type: "image", asset: { _type: "reference", _ref: asset._id }, alt: data.heroAlt || data.title };
+    }
     const doc = {
       _id: `drafts.page-${slug}`,
       _type: "page",
@@ -191,6 +206,7 @@ async function main() {
       ...(data.excerpt ? { excerpt: data.excerpt } : {}),
       ...(data.seoTitle ? { seoTitle: data.seoTitle } : {}),
       noIndex: data.noIndex === "true",
+      ...(heroImage ? { heroImage } : {}),
       body: blocks,
     };
 

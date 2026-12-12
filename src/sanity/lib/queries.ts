@@ -139,6 +139,7 @@ export const PAGE_BY_SLUG_QUERY = `
     excerpt,
     seoTitle,
     noIndex,
+    heroImage,
     body[]{
       ...,
       _type == "block" => {

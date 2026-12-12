@@ -51,6 +51,14 @@ export const pageType = defineType({
       validation: (rule) => rule.max(160).warning('Past ~160 characters this gets cut off in Google and social previews.'),
     }),
     defineField({
+      name: 'heroImage',
+      title: 'Top image (optional)',
+      type: 'image',
+      description: 'A wide banner shown full width above the page. If set, the title is kept for Google and screen readers but not shown as text, so use an image that already says what the page is.',
+      options: {hotspot: true},
+      fields: [defineField({name: 'alt', type: 'string', title: 'Alternative text'})],
+    }),
+    defineField({
       name: 'body',
       type: 'blockContent',
     }),
