@@ -10,9 +10,9 @@ type StoryNav = { title: string; links: { label: string; href: string }[] };
 
 const STORY_NAV: StoryNav[] = [
   { title: "Stage", links: [{ label: "Theatre", href: "/#stage" }, { label: "Selected Roles", href: "/#stage" }, { label: "Directing", href: "/#stage" }] },
-  { title: "Coaching", links: [{ label: "Personal Branding", href: "/#coaching" }, { label: "Storytelling", href: "/#coaching" }, { label: "AI-Assisted Content", href: "/#coaching" }, { label: "Workshops", href: "/#contact" }, { label: "All Services", href: "/services" }] },
+  { title: "Work with me", links: [{ label: "Coaching", href: "/services#coaching-in-person-or-online" }, { label: "Websites & Marketing", href: "/services#websites-marketing-and-social-media" }, { label: "Speaking & Training", href: "/services#speaking-and-corporate-training" }, { label: "Acting", href: "/services#acting-on-stage" }, { label: "On Camera", href: "/services#acting-on-camera" }, { label: "Consultation", href: "/services#consultation-and-strategising" }, { label: "All Services", href: "/services" }] },
   { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "Two Callings", href: "/#two-callings" }, { label: "Philosophy", href: "/#philosophy" }, { label: "Faith", href: "/#faith" }] },
-  { title: "Connect", links: [{ label: "WhatsApp", href: "https://wa.me/6591881944" }, { label: "Email", href: `mailto:${CONTACT_INFO.email}` }, { label: "Book a Session", href: "/#contact" }] },
+  { title: "Connect", links: [{ label: "WhatsApp", href: CONTACT_INFO.whatsappUrl }, { label: "Email", href: `mailto:${CONTACT_INFO.email}` }, { label: "Book a Session", href: "/#contact" }] },
 ];
 
 const PLAY_NAV: StoryNav[] = [];
@@ -24,7 +24,7 @@ const SOCIALS = [
   { icon: Music2, href: "https://www.tiktok.com/@itsAsherAw", label: "TikTok" },
   { icon: Twitter, href: "https://x.com/AsherAw", label: "X" },
   { icon: Mail, href: `mailto:${CONTACT_INFO.email}`, label: "Email" },
-  { icon: MessageCircle, href: "https://wa.me/6591881944", label: "WhatsApp" },
+  { icon: MessageCircle, href: CONTACT_INFO.whatsappUrl, label: "WhatsApp" },
 ];
 
 // Rendered once, globally, by the (site) layout. Reads mode from

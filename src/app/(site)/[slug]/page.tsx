@@ -5,7 +5,8 @@ import { PortableText } from "@portabletext/react";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { PAGE_BY_SLUG_QUERY } from "@/sanity/lib/queries";
-import { postBodyComponents } from "@/components/asher/blog/portableTextComponents";
+import { createPostBodyComponents } from "@/components/asher/blog/portableTextComponents";
+import { extractH2Checkpoints } from "@/lib/portableText";
 
 // A generic content page living directly at the site root
 // (asheraw.com/<slug>) -- Studio's `page` document type (pageType.ts).
@@ -64,6 +65,9 @@ export default async function StaticPage({ params }: PageProps) {
   if (!page) {
     notFound();
   }
+
+  // h2s get anchor ids (e.g. /services#acting-on-stage) the same way blog posts do.
+  const postBodyComponents = createPostBodyComponents(new Map(extractH2Checkpoints(page.body).map((h) => [h.key, h.id])));
 
   return (
     <main id="main-content" className="relative min-h-screen bg-stage px-5 pt-28 pb-24 text-ivory sm:px-8 sm:pt-32">
