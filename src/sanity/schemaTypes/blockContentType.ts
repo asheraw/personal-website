@@ -18,6 +18,7 @@ import {CollapsedImageBlock} from '../components/CollapsedImageBlock'
 import {DividerBlockPreview} from '../components/DividerBlockPreview'
 import {GifPickerInput} from '../components/GifPickerInput'
 import {CollapsedGifBlock} from '../components/CollapsedGifBlock'
+import {imageAreasField} from './imageAreasField'
 import {TooltipDescriptionField} from '../components/TooltipDescriptionField'
 import {BulkImagePickerInput} from '../components/BulkImagePickerInput'
 import {DataGridInput} from '../components/DataGridInput'
@@ -267,6 +268,12 @@ export const blockContentType = defineType({
           description: 'Add more photos here to turn this into a gallery.',
           options: {collapsible: false},
         },
+        {
+          name: 'areas',
+          title: 'Clickable areas',
+          description: 'Make parts of this picture into links (jump to a section, or open a web address).',
+          options: {collapsible: true, collapsed: true},
+        },
       ],
       fields: [
         defineField({
@@ -381,6 +388,11 @@ export const blockContentType = defineType({
           initialValue: 'none',
           description: 'Stacks full-width on mobile either way, same as Small/Medium already do -- floating only kicks in on wider screens where there\'s room for text to actually wrap.',
         }),
+        imageAreasField({
+          fieldset: 'areas',
+          // Single pictures only; a gallery has no one picture to draw on.
+          hidden: ({parent}) => Boolean((parent as {additionalImages?: unknown[]} | undefined)?.additionalImages?.length),
+        }),
         defineField({
           name: 'invertInDark',
           title: 'Black line art (cream backing in dark mode)',
@@ -490,6 +502,13 @@ export const blockContentType = defineType({
           title: 'Title (optional)',
           type: 'string',
           description: 'Blank shows "On this page".',
+          hidden: ({parent}) => Boolean((parent as {hideTitle?: boolean} | undefined)?.hideTitle),
+        }),
+        defineField({
+          name: 'hideTitle',
+          title: 'No title (just the list)',
+          type: 'boolean',
+          initialValue: false,
         }),
       ],
       preview: {

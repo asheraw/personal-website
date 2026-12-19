@@ -4,6 +4,7 @@ import { AnimatedHeading } from "@/components/asher/blog/AnimatedHeading";
 import { CodeBlock } from "@/components/asher/blog/CodeBlock";
 import { ContactPills } from "@/components/asher/ContactPills";
 import { urlFor } from "@/sanity/lib/image";
+import { resolveAreas, type ImageArea } from "@/lib/imageAreas";
 import { Accordion } from "@/components/asher/blog/Accordion";
 import { AccordionGroup } from "@/components/asher/blog/AccordionGroup";
 import { ImageCarousel, type DisplayStyle, type GalleryImage } from "@/components/asher/blog/ImageCarousel";
@@ -243,6 +244,7 @@ export const postBodyComponents: PortableTextComponents = {
         value.float === "left" || value.float === "right" ? value.float : "none";
       return (
         <SizedImage
+          areas={value.resolvedAreas}
           src={urlFor(value).width(1200).url()}
           fullSrc={urlFor(value).width(2400).url()}
           alt={value.alt ?? ""}
@@ -419,7 +421,7 @@ export const postBodyComponents: PortableTextComponents = {
 // what a given heading's id is.
 export function createPostBodyComponents(
   headingIds: Map<string, string>,
-  headings: { id: string; text: string }[] = [],
+  headings: { key: string; id: string; text: string }[] = [],
 ): PortableTextComponents {
   const block: Record<string, PortableTextBlockComponent> = {
     ...(postBodyComponents.block as Record<string, PortableTextBlockComponent>),
@@ -435,12 +437,19 @@ export function createPostBodyComponents(
   };
   const types = {
     ...postBodyComponents.types,
+    // Pictures with clickable areas drawn on them: turn the saved areas into links (headings resolve here, where the ids are known).
+    image: (props: { value: Record<string, unknown> }) => {
+      const render = postBodyComponents.types!.image as (p: unknown) => React.ReactNode;
+      return render({ ...props, value: { ...props.value, resolvedAreas: resolveAreas(props.value?.areas as ImageArea[] | undefined, headings) } });
+    },
     // Jump list built from the h2s above (same ids as the headings themselves).
-    tableOfContents: ({ value }: { value: { title?: string } }) =>
+    tableOfContents: ({ value }: { value: { title?: string; hideTitle?: boolean } }) =>
       headings.length === 0 ? null : (
         <nav aria-label="Table of contents" className="clear-both my-8 rounded-2xl border border-amber-faint bg-stage/40 p-5 sm:p-6">
-          <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/70">{value?.title || "On this page"}</p>
-          <ul className="mt-3 space-y-2 text-base leading-snug">
+          {!value?.hideTitle && (
+            <p className="mb-3 font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/70">{value?.title || "On this page"}</p>
+          )}
+          <ul className="space-y-2 text-base leading-snug">
             {headings.map((h) => (
               <li key={h.id}>
                 <a href={`#${h.id}`} className="group inline-flex gap-2 text-ivory/90 transition-colors hover:text-spotlight">

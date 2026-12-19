@@ -1,5 +1,6 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType} from 'sanity'
+import {imageAreasField} from './imageAreasField'
 import {SlugAutoGenerateInput} from '../components/SlugAutoGenerateInput'
 
 // Every one of these already-existing top-level routes would silently
@@ -56,7 +57,7 @@ export const pageType = defineType({
       type: 'image',
       description: 'A wide banner shown full width above the page. If set, the title is kept for Google and screen readers but not shown as text, so use an image that already says what the page is.',
       options: {hotspot: true},
-      fields: [defineField({name: 'alt', type: 'string', title: 'Alternative text'})],
+      fields: [defineField({name: 'alt', type: 'string', title: 'Alternative text'}), imageAreasField()],
     }),
     defineField({
       name: 'body',

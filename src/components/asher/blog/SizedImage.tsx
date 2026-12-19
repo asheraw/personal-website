@@ -5,6 +5,8 @@ import Image from "next/image";
 import { ImageLightbox } from "@/components/asher/blog/ImageLightbox";
 import { WideBreakout } from "@/components/asher/blog/WideBreakout";
 import { isAnimatedGifUrl } from "@/lib/isAnimatedGif";
+import { ImageAreaLinks } from "@/components/asher/blog/ImageAreaLinks";
+import type { ResolvedArea } from "@/lib/imageAreas";
 
 export type DisplaySize = "small" | "medium" | "original" | "wide";
 export type FloatDirection = "none" | "left" | "right";
@@ -38,6 +40,7 @@ export function SizedImage({
   caption,
   size = "original",
   float = "none",
+  areas,
 }: {
   src: string;
   fullSrc: string;
@@ -45,6 +48,7 @@ export function SizedImage({
   caption?: string;
   size?: DisplaySize;
   float?: FloatDirection;
+  areas?: ResolvedArea[];
 }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const isGif = isAnimatedGifUrl(src);
@@ -62,6 +66,13 @@ export function SizedImage({
 
   const figure = (
     <figure className={`my-8 w-full ${widthClass} ${canFloat ? floatClass : widthClass ? "sm:mx-auto" : ""}`}>
+      {areas?.length ? (
+        // Clickable areas replace click-to-enlarge: the picture is a link map instead.
+        <div className="relative">
+          <Image src={src} alt={alt} width={1200} height={800} loading="lazy" className="h-auto w-full" />
+          <ImageAreaLinks areas={areas} />
+        </div>
+      ) : (
       <button
         type="button"
         onClick={() => setLightboxOpen(true)}
@@ -75,6 +86,7 @@ export function SizedImage({
           <Image src={src} alt={alt} width={1200} height={800} loading="lazy" className="h-auto w-full" />
         )}
       </button>
+      )}
       {caption && (
         <figcaption className="mt-2 text-center font-mono-stage text-[10px] uppercase tracking-[0.18em] text-stone/60">
           {caption}
