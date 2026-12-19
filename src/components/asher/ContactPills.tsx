@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Mail, MessageCircle, Send } from "lucide-react";
 import { CONTACT_INFO } from "@/components/asher/data";
 import { ContactForm } from "@/components/asher/ContactForm";
@@ -9,6 +9,8 @@ import { track } from "@/lib/analytics";
 const PILL =
   "inline-flex items-center gap-2 rounded-full border px-4 py-2 font-mono-stage text-xs uppercase tracking-[0.16em] transition-colors";
 const PILL_IDLE = "border-amber-faint text-ivory/90 hover:border-spotlight/40 hover:text-spotlight";
+// The one action we want taken: "Send a message" is filled amber so it reads as the main button.
+const PILL_PRIMARY = "border-spotlight bg-spotlight text-stage hover:brightness-110";
 
 // Three ways to reach Asher as pills: WhatsApp and Email are plain links; the
 // third opens the contact form underneath on click/tap, so the page isn't
@@ -17,6 +19,24 @@ const PILL_IDLE = "border-amber-faint text-ivory/90 hover:border-spotlight/40 ho
 export function ContactPills() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [intro, setIntro] = useState(false);
+
+  // First time it scrolls into view: play the entrance (see .cta-intro in globals.css). Once only.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setIntro(true);
+        io.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const toggle = () => {
     const next = !open;
@@ -28,14 +48,14 @@ export function ContactPills() {
   };
 
   return (
-    <div className="my-8 flex flex-col items-center gap-3">
-      <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">Prefer to reach me directly?</p>
+    <div ref={wrapRef} className={`cta-wrap relative my-8 flex flex-col items-center gap-3 py-6${intro ? " cta-intro" : ""}`}>
+      <p className="cta-item font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50" style={{ "--i": 0 } as React.CSSProperties}>Prefer to reach me directly?</p>
       <div className="flex flex-wrap items-center justify-center gap-2">
-        <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noreferrer" className={`${PILL} ${PILL_IDLE}`}>
+        <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noreferrer" className={`cta-item ${PILL} ${PILL_IDLE}`} style={{ "--i": 1 } as React.CSSProperties}>
           <MessageCircle size={14} aria-hidden />
           WhatsApp
         </a>
-        <a href={`mailto:${CONTACT_INFO.email}`} className={`${PILL} ${PILL_IDLE}`}>
+        <a href={`mailto:${CONTACT_INFO.email}`} className={`cta-item ${PILL} ${PILL_IDLE}`} style={{ "--i": 2 } as React.CSSProperties}>
           <Mail size={14} aria-hidden />
           Email
         </a>
@@ -44,7 +64,8 @@ export function ContactPills() {
           onClick={toggle}
           aria-expanded={open}
           aria-controls="contact-pills-form"
-          className={`${PILL} ${open ? "border-spotlight/60 bg-spotlight/10 text-spotlight" : PILL_IDLE}`}
+          className={`cta-item cta-hot ${PILL} ${open ? "border-spotlight/60 bg-spotlight/10 text-spotlight" : PILL_PRIMARY}`}
+          style={{ "--i": 3 } as React.CSSProperties}
         >
           <Send size={14} aria-hidden />
           Send a message

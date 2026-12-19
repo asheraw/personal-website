@@ -33,6 +33,20 @@ type Page = {
   feedbackSheets?: { _key: string; alt?: string; url?: string }[];
 };
 
+// Clickable panels over a page's top image, as % of the image (left, top, width, height). Panel N jumps to
+// the page's Nth h2, so renaming a heading never breaks it; reordering headings would. Currently only the
+// Services image ("Work with Asher": 3 x 2 panels, same order as the sections below it).
+const HERO_HOTSPOTS: Record<string, { x: number; y: number; w: number; h: number }[]> = {
+  services: [
+    { x: 3.9, y: 20.1, w: 29.7, h: 34.8 },
+    { x: 35.1, y: 20.1, w: 29.8, h: 34.8 },
+    { x: 66.4, y: 20.1, w: 29.7, h: 34.8 },
+    { x: 3.9, y: 59.1, w: 29.7, h: 34.6 },
+    { x: 35.1, y: 59.1, w: 29.8, h: 34.6 },
+    { x: 66.4, y: 59.1, w: 29.7, h: 34.6 },
+  ],
+};
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -70,7 +84,9 @@ export default async function StaticPage({ params }: PageProps) {
   }
 
   // h2s get anchor ids (e.g. /services#acting-on-stage) the same way blog posts do.
-  const postBodyComponents = createPostBodyComponents(new Map(extractH2Checkpoints(page.body).map((h) => [h.key, h.id])));
+  const headings = extractH2Checkpoints(page.body);
+  const postBodyComponents = createPostBodyComponents(new Map(headings.map((h) => [h.key, h.id])));
+  const hotspots = HERO_HOTSPOTS[page.slug] ?? [];
 
   return (
     <main id="main-content" className="relative min-h-screen bg-stage px-5 pt-28 pb-24 text-ivory sm:px-8 sm:pt-32">
@@ -81,15 +97,29 @@ export default async function StaticPage({ params }: PageProps) {
       />
       <div className="relative mx-auto max-w-3xl">
         {page.heroImage?.asset && (
-          <Image
-            src={urlFor(page.heroImage).width(1600).url()}
-            alt={page.heroImage.alt || page.title}
-            width={1600}
-            height={900}
-            priority
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="h-auto w-full rounded-2xl border border-amber-faint"
-          />
+          <div className="relative">
+            <Image
+              src={urlFor(page.heroImage).width(1600).url()}
+              alt={page.heroImage.alt || page.title}
+              width={1600}
+              height={900}
+              priority
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="h-auto w-full rounded-2xl border border-amber-faint"
+            />
+            {hotspots.map((spot, i) =>
+              headings[i] ? (
+                <a
+                  key={headings[i].id}
+                  href={`#${headings[i].id}`}
+                  aria-label={headings[i].text}
+                  title={headings[i].text}
+                  className="absolute rounded-sm outline-none ring-spotlight transition hover:bg-spotlight/10 hover:ring-2 focus-visible:ring-2"
+                  style={{ left: `${spot.x}%`, top: `${spot.y}%`, width: `${spot.w}%`, height: `${spot.h}%` }}
+                />
+              ) : null,
+            )}
+          </div>
         )}
         <h1 className={page.heroImage?.asset ? "sr-only" : "font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl"}>
           {page.title}

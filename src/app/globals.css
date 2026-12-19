@@ -342,6 +342,42 @@ body { scrollbar-gutter: stable; }
   100% { background-size: 100% 45%; --hl-a: 0; }
 }
 
+/* Contact pills (ContactPills.tsx), first time they scroll into view: a warm glow blooms behind,
+   the label and the three pills rise in one after another, then "Send a message" pulses twice. */
+.cta-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.5rem;
+  background: radial-gradient(ellipse 70% 90% at 50% 50%, rgba(240, 184, 101, 0.4), transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+}
+.cta-intro::before { animation: cta-glow 2.6s ease-out both; }
+.cta-intro .cta-item { animation: cta-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(var(--i) * 110ms); }
+.cta-intro .cta-hot {
+  animation: cta-rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both, cta-ring 1.3s ease-out 0.9s 2;
+  animation-delay: 330ms, 0.9s;
+}
+@keyframes cta-rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cta-ring {
+  from { box-shadow: 0 0 0 0 rgba(240, 184, 101, 0.6); }
+  to { box-shadow: 0 0 0 26px rgba(240, 184, 101, 0); }
+}
+@keyframes cta-glow {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-intro::before, .cta-intro .cta-item, .cta-intro .cta-hot { animation: none; }
+  .cta-wrap::before { opacity: 0.5; }
+}
+
 /* Printing a blog post: force plain black-on-white regardless of the
    current dark/light theme (nobody wants a dark background eating their
    printer's ink), drop the decorative cursor glow, and print a link's
