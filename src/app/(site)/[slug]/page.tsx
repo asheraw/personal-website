@@ -85,7 +85,7 @@ export default async function StaticPage({ params }: PageProps) {
 
   // h2s get anchor ids (e.g. /services#acting-on-stage) the same way blog posts do.
   const headings = extractH2Checkpoints(page.body);
-  const postBodyComponents = createPostBodyComponents(new Map(headings.map((h) => [h.key, h.id])));
+  const postBodyComponents = createPostBodyComponents(new Map(headings.map((h) => [h.key, h.id])), headings);
   const hotspots = HERO_HOTSPOTS[page.slug] ?? [];
 
   return (

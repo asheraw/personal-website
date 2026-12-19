@@ -417,7 +417,10 @@ export const postBodyComponents: PortableTextComponents = {
 // heading block's _key to the id extractH2Checkpoints() (src/lib/
 // portableText.ts) already assigned it, so the two never disagree about
 // what a given heading's id is.
-export function createPostBodyComponents(headingIds: Map<string, string>): PortableTextComponents {
+export function createPostBodyComponents(
+  headingIds: Map<string, string>,
+  headings: { id: string; text: string }[] = [],
+): PortableTextComponents {
   const block: Record<string, PortableTextBlockComponent> = {
     ...(postBodyComponents.block as Record<string, PortableTextBlockComponent>),
     h2: ({ children, value }) => (
@@ -430,5 +433,25 @@ export function createPostBodyComponents(headingIds: Map<string, string>): Porta
       </AnimatedHeading>
     ),
   };
-  return { ...postBodyComponents, block };
+  const types = {
+    ...postBodyComponents.types,
+    // Jump list built from the h2s above (same ids as the headings themselves).
+    tableOfContents: ({ value }: { value: { title?: string } }) =>
+      headings.length === 0 ? null : (
+        <nav aria-label="Table of contents" className="clear-both my-8 rounded-2xl border border-amber-faint bg-stage/40 p-5 sm:p-6">
+          <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/70">{value?.title || "On this page"}</p>
+          <ul className="mt-3 space-y-2 text-base leading-snug">
+            {headings.map((h) => (
+              <li key={h.id}>
+                <a href={`#${h.id}`} className="group inline-flex gap-2 text-ivory/90 transition-colors hover:text-spotlight">
+                  <span aria-hidden className="text-spotlight/60 transition-transform group-hover:translate-x-0.5">→</span>
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ),
+  };
+  return { ...postBodyComponents, block, types };
 }

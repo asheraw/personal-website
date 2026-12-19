@@ -3,6 +3,7 @@ import {ImageIcon} from '@sanity/icons/Image'
 import {ImagesIcon} from '@sanity/icons/Images'
 import {CodeBlockIcon} from '@sanity/icons/CodeBlock'
 import {UlistIcon} from '@sanity/icons/Ulist'
+import {ThListIcon} from '@sanity/icons/ThList'
 import {PlayIcon} from '@sanity/icons/Play'
 import {ComponentIcon} from '@sanity/icons/Component'
 import {LinkIcon} from '@sanity/icons/Link'
@@ -474,6 +475,27 @@ export const blockContentType = defineType({
       fields: [defineField({name: 'style', type: 'string', hidden: true, initialValue: 'divider'})],
       preview: {prepare: () => ({title: '— Divider —'})},
       components: {block: DividerBlockPreview},
+    }),
+    // A clickable list of this post's (or page's) own section headings. Add it
+    // anywhere in the body (usually near the top of a long piece); it builds
+    // itself from the Heading 2s, so there is nothing to keep in sync.
+    defineArrayMember({
+      type: 'object',
+      name: 'tableOfContents',
+      title: 'Table of contents',
+      icon: ThListIcon,
+      fields: [
+        defineField({
+          name: 'title',
+          title: 'Title (optional)',
+          type: 'string',
+          description: 'Blank shows "On this page".',
+        }),
+      ],
+      preview: {
+        select: {title: 'title'},
+        prepare: ({title}) => ({title: `Table of contents${title ? `: ${title}` : ''}`, subtitle: 'Lists this piece\'s Heading 2s as links'}),
+      },
     }),
     // A named-quote alternative to a plain bulleted list -- built for
     // laying out several people's names/photos/comments together (e.g. a

@@ -174,7 +174,7 @@ export default async function PostPage({ params }: PageProps) {
   const readingTime = estimateReadingTimeMinutes(post.body);
   const headings = extractH2Checkpoints(post.body);
   const headingIds = new Map(headings.map((h) => [h.key, h.id]));
-  const postBodyComponents = createPostBodyComponents(headingIds);
+  const postBodyComponents = createPostBodyComponents(headingIds, headings);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
