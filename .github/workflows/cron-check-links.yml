@@ -29,11 +29,27 @@ jobs:
             echo "::error::CRON_SECRET repository secret is not set."
             exit 1
           fi
-          status=$(curl -s -o /dev/stderr -w "%{http_code}" \
-            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
-            https://asheraw.com/api/cron/check-links)
-          echo "HTTP status: $status"
-          if [ "$status" != "200" ]; then
-            echo "::error::check-links returned $status"
-            exit 1
-          fi
+          # The site's host cuts a call off after a short time, and checking every link in one go no
+          # longer fits. So the endpoint checks a time-boxed batch and says where to carry on (`next`);
+          # this loops until `next` is null.
+          offset=0
+          for i in $(seq 1 40); do
+            for attempt in 1 2; do
+              status=$(curl -s -m 90 -o /tmp/out.json -w "%{http_code}" \
+                -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+                "https://asheraw.com/api/cron/check-links?offset=$offset")
+              [ "$status" = "200" ] && break
+              echo "offset $offset attempt $attempt: HTTP $status"
+              sleep 5
+            done
+            if [ "$status" != "200" ]; then
+              echo "::error::check-links returned $status at offset $offset"
+              exit 1
+            fi
+            cat /tmp/out.json; echo
+            next=$(jq -r '.next // empty' /tmp/out.json)
+            [ -z "$next" ] && echo "Done." && exit 0
+            offset=$next
+          done
+          echo "::error::check-links did not finish within 40 batches"
+          exit 1

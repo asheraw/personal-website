@@ -22,7 +22,10 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const result = await runLinkCheck()
+    // ?offset=N runs one time-boxed batch (the nightly workflow loops on `next`); no offset = everything at once.
+    const offsetParam = request.nextUrl.searchParams.get('offset')
+    const offset = offsetParam === null ? null : Math.max(0, Number.parseInt(offsetParam, 10) || 0)
+    const result = await runLinkCheck(offset === null ? undefined : {offset})
     return NextResponse.json({success: true, ...result})
   } catch (error) {
     console.error('[cron/check-links] failed:', error)

@@ -8,6 +8,7 @@ type LinkEntry = {url: string; isAffiliate: boolean; sources: Source[]}
 
 const CHECK_TIMEOUT_MS = 8000
 const CONCURRENCY = 6
+const LINK_CAP_MS = 12_000 // per link, in the time-boxed nightly batches only
 
 // Matches the hardcoded convention already used in rss.ts/sitemap.ts -- no
 // env var for this anywhere in the codebase, so not introducing one here.
@@ -210,13 +211,13 @@ function checkInternalUrl(url: string, targets: InternalTargets): CheckResult | 
 // it's actually recorded as broken.
 const RETRY_DELAY_MS = 3000
 
-async function attemptCheck(url: string): Promise<CheckResult> {
+async function attemptCheck(url: string, overall?: AbortSignal): Promise<CheckResult> {
   for (const method of ['HEAD', 'GET'] as const) {
     try {
       const res = await fetch(url, {
         method,
         redirect: 'follow',
-        signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+        signal: overall ? AbortSignal.any([AbortSignal.timeout(CHECK_TIMEOUT_MS), overall]) : AbortSignal.timeout(CHECK_TIMEOUT_MS),
         headers: {'User-Agent': 'Mozilla/5.0 (compatible; asheraw.com link checker)'},
       })
       // Some servers reject HEAD outright (405/501) even though the page
@@ -235,24 +236,15 @@ async function attemptCheck(url: string): Promise<CheckResult> {
   return {ok: false, error: 'Request failed', blocked: false}
 }
 
-async function checkUrl(url: string): Promise<CheckResult> {
-  const first = await attemptCheck(url)
-  if (first.ok) return first
+// `capMs` puts one ceiling on the whole check of this link (HEAD, GET and the retry together). Without it a
+// dead host can take ~35s (two 8s tries per attempt plus the pause), which is longer than Netlify lets a
+// call run -- the nightly job passes a cap so every call finishes in time.
+async function checkUrl(url: string, capMs?: number): Promise<CheckResult> {
+  const overall = capMs ? AbortSignal.timeout(capMs) : undefined
+  const first = await attemptCheck(url, overall)
+  if (first.ok || overall?.aborted) return first
   await new Promise((resolve) => setTimeout(resolve, RETRY_DELAY_MS))
-  return attemptCheck(url)
-}
-
-async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results: R[] = new Array(items.length)
-  let next = 0
-  async function worker() {
-    while (next < items.length) {
-      const i = next++
-      results[i] = await fn(items[i])
-    }
-  }
-  await Promise.all(Array.from({length: Math.min(limit, items.length)}, worker))
-  return results
+  return overall?.aborted ? first : attemptCheck(url, overall)
 }
 
 /**
@@ -262,8 +254,19 @@ async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T)
  * what's actually in use. Shared by the on-demand "Check now" button
  * (/api/check-links) and the daily cron (/api/cron/check-links).
  */
-export async function runLinkCheck(): Promise<{checked: number; broken: number}> {
-  const [links, internalTargets] = await Promise.all([collectLinks(), fetchInternalTargets()])
+export type LinkCheckResult = {checked: number; broken: number; total: number; next: number | null}
+
+/**
+ * With no argument: checks every link in one go (Studio's "Check now").
+ * With `{offset}`: checks links from that position on, stopping to pull new ones once `budgetMs`
+ * has passed, and returns `next` (where to carry on, or null when every link has been covered).
+ * Netlify cuts a serverless call off after a short time, and a full pass over 100+ links no
+ * longer fits, so the nightly job calls this repeatedly (see .github/workflows/cron-check-links.yml).
+ * Links are sorted so an offset means the same thing on every call.
+ */
+export async function runLinkCheck(batch?: {offset: number; budgetMs?: number}): Promise<LinkCheckResult> {
+  const [found, internalTargets] = await Promise.all([collectLinks(), fetchInternalTargets()])
+  const links = [...found].sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0))
   const now = new Date().toISOString()
 
   const existingDocs = await writeClient.fetch<
@@ -272,10 +275,19 @@ export async function runLinkCheck(): Promise<{checked: number; broken: number}>
   const existingByUrl = new Map(existingDocs.map((d) => [d.url, d]))
   const currentUrls = new Set(links.map((l) => l.url))
 
-  const results = await mapWithConcurrency(links, CONCURRENCY, async (link) => {
-    const result = checkInternalUrl(link.url, internalTargets) ?? (await checkUrl(link.url))
-    return {link, result}
-  })
+  const pending = batch ? links.slice(batch.offset) : links
+  const deadline = batch ? Date.now() + (batch.budgetMs ?? 5_000) : Infinity
+  let pulled = 0
+  const results: {link: LinkEntry; result: CheckResult}[] = []
+  await Promise.all(
+    Array.from({length: Math.min(CONCURRENCY, pending.length)}, async () => {
+      while (pulled < pending.length && Date.now() < deadline) {
+        const link = pending[pulled++]
+        results.push({link, result: checkInternalUrl(link.url, internalTargets) ?? (await checkUrl(link.url, batch ? LINK_CAP_MS : undefined))})
+      }
+    }),
+  )
+  const next = batch && batch.offset + pulled < links.length ? batch.offset + pulled : null
 
   const tx = writeClient.transaction()
   let broken = 0
@@ -303,11 +315,13 @@ export async function runLinkCheck(): Promise<{checked: number; broken: number}>
     })
   }
 
-  // Clean up anything that no longer appears in any post/snippet.
-  for (const doc of existingDocs) {
-    if (!currentUrls.has(doc.url)) tx.delete(doc._id)
+  // Clean up anything that no longer appears in any post/snippet (once, on the last batch).
+  if (next === null) {
+    for (const doc of existingDocs) {
+      if (!currentUrls.has(doc.url)) tx.delete(doc._id)
+    }
   }
 
   await tx.commit()
-  return {checked: links.length, broken}
+  return {checked: results.length, broken, total: links.length, next}
 }
