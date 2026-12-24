@@ -81,6 +81,7 @@ export const linkPageType = defineType({
               title: 'Post',
               type: 'reference',
               to: [{type: 'post'}],
+              weak: true, // lets a card point at a scheduled post before it is published
               hidden: ({parent}) => (parent as {linkType?: string})?.linkType !== 'post',
               validation: (rule) =>
                 rule.custom((value, context) => {

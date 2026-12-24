@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { writeClient } from "@/sanity/lib/write-client";
 
 // Runs once daily (see .github/workflows/cron-publish-scheduled.yml --
@@ -87,6 +88,12 @@ export async function GET(request: NextRequest) {
       } catch (err) {
         errors.push(`${publishedId}: ${err instanceof Error ? err.message : "unknown error"}`);
       }
+    }
+
+    // Show the new post straight away instead of waiting for the hourly refresh.
+    if (published) {
+      revalidatePath("/blog");
+      revalidatePath("/link");
     }
 
     return NextResponse.json({ success: true, checked: dueDrafts.length, published, errors });

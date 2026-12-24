@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState} from 'react'
+import {useEffect, useMemo, useRef, useState} from 'react'
 import {set, useClient} from 'sanity'
 import type {ArrayOfObjectsInputProps} from 'sanity'
 import {Button, Card, Flex, Select, Stack, Text, TextInput} from '@sanity/ui'
@@ -25,10 +25,16 @@ type LinkItem = {
   pinned?: boolean
 }
 
-type PostRow = {_id: string; title: string; imageRef: string | null}
+type PostRow = {_id: string; title: string; imageRef: string | null; scheduled?: string}
 
-const POST_FIELDS = `{_id, title, "imageRef": mainImage.asset._ref}`
-const PUBLISHED_POSTS = `_type == "post" && !(_id in path("drafts.**")) && !defined(trashedAt) && defined(slug.current)`
+const POST_FIELDS = `{_id, title, "imageRef": mainImage.asset._ref, "scheduled": select(_id in path("drafts.**") => scheduledPublishAt)}`
+// Published posts, plus drafts that have a publish time set. A card pointing at a scheduled post
+// stays off the live page until that post goes out, then appears by itself.
+const PICKABLE_POSTS = `_type == "post" && (!(_id in path("drafts.**")) || defined(scheduledPublishAt)) && !defined(trashedAt) && defined(slug.current)`
+const NEWEST_FIRST = `order(coalesce(scheduledPublishAt, publishedAt) desc)`
+
+// Raw results carry "drafts." ids; cards always reference the plain post id.
+const plainIds = (rows: PostRow[]) => rows.map((r) => ({...r, _id: r._id.replace(/^drafts\./, '')}))
 
 function randomKey() {
   return Math.random().toString(36).slice(2, 10)
@@ -90,6 +96,8 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
   const {value, onChange} = props
   const items = (value ?? []) as LinkItem[]
   const client = useClient({apiVersion: '2026-07-22'})
+  // "raw" so scheduled drafts are visible to the post picker.
+  const postClient = useMemo(() => client.withConfig({perspective: 'raw'}), [client])
 
   const [posts, setPosts] = useState<Record<string, PostRow>>({})
   const [editingKey, setEditingKey] = useState<string | null>(null)
@@ -108,9 +116,10 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
   useEffect(() => {
     const refIds = items.map((i) => (i.linkType === 'post' ? i.post?._ref : i.linkType === 'page' ? i.page?._ref : undefined)).filter(Boolean)
     if (refIds.length === 0) return
-    client
-      .fetch<PostRow[]>(`*[_id in $ids]${POST_FIELDS}`, {ids: refIds})
-      .then((rows) => setPosts(Object.fromEntries(rows.map((r) => [r._id, r]))))
+    postClient
+      .fetch<PostRow[]>(`*[_id in $ids]${POST_FIELDS}`, {ids: refIds.flatMap((id) => [`drafts.${id}`, id])})
+      // Published comes after its draft in the list, so it wins when both exist.
+      .then((rows) => setPosts(Object.fromEntries(plainIds(rows.sort((a) => (a._id.startsWith('drafts.') ? -1 : 1))).map((r) => [r._id, r]))))
   }, [JSON.stringify(items.map((i) => i.post?._ref ?? i.page?._ref))])
 
   // Empty search box lists the newest posts, so the usual pick needs no typing.
@@ -118,17 +127,17 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
     if (!editingKey) return
     const q = postSearch.trim()
     const handle = setTimeout(() => {
-      client
+      postClient
         .fetch<PostRow[]>(
           q
-            ? `*[${PUBLISHED_POSTS} && title match $q] | order(publishedAt desc) [0...8]${POST_FIELDS}`
-            : `*[${PUBLISHED_POSTS} && publishedAt <= now()] | order(publishedAt desc) [0...5]${POST_FIELDS}`,
+            ? `*[${PICKABLE_POSTS} && title match $q] | ${NEWEST_FIRST} [0...8]${POST_FIELDS}`
+            : `*[${PICKABLE_POSTS}] | ${NEWEST_FIRST} [0...5]${POST_FIELDS}`,
           {q: `${q}*`},
         )
-        .then(setPostResults)
+        .then((rows) => setPostResults(plainIds(rows)))
     }, 250)
     return () => clearTimeout(handle)
-  }, [postSearch, editingKey, client])
+  }, [postSearch, editingKey, postClient])
 
   useEffect(() => {
     if (editing?.linkType !== 'page') return
@@ -151,18 +160,17 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
     setPostSearch('')
   }
 
+  // Weak, because a scheduled post has no published version for a normal reference to point at.
+  const postRef = (id: string) => ({_type: 'reference' as const, _ref: id, _weak: true})
+
   // New cards take the first unpinned slot (top-left unless that is pinned; the live grid renders
-  // in array order), pre-filled with the newest published post that has no card yet and its main
-  // image. If every post already has one, or the lookup fails, the card is added empty.
+  // in array order), pre-filled with the newest post (scheduled ones count) and its main image.
+  // If the lookup fails, the card is added empty.
   async function addItem() {
     const key = randomKey()
-    const used = items.filter((i) => i.linkType === 'post' && i.post?._ref).map((i) => i.post!._ref)
     let latest: PostRow | null = null
     try {
-      latest = await client.fetch<PostRow | null>(
-        `*[${PUBLISHED_POSTS} && publishedAt <= now() && !(_id in $used)] | order(publishedAt desc)[0]${POST_FIELDS}`,
-        {used},
-      )
+      latest = plainIds(await postClient.fetch<PostRow[]>(`*[${PICKABLE_POSTS}] | ${NEWEST_FIRST} [0...1]${POST_FIELDS}`))[0] ?? null
     } catch {
       // fall through to an empty card
     }
@@ -170,7 +178,7 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
       _key: key,
       _type: 'linkItem',
       linkType: 'post',
-      ...(latest ? {post: {_type: 'reference' as const, _ref: latest._id}} : {}),
+      ...(latest ? {post: postRef(latest._id)} : {}),
       ...(latest?.imageRef ? {image: imageFrom(latest.imageRef)} : {}),
     }
     if (latest) setPosts((prev) => ({...prev, [latest!._id]: latest!}))
@@ -182,7 +190,7 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
     setPosts((prev) => ({...prev, [post._id]: post}))
     updateItem(key, (i) => ({
       ...i,
-      post: {_type: 'reference', _ref: post._id},
+      post: postRef(post._id),
       // Only fills a blank card; an image already chosen is never replaced.
       ...(!i.image?.asset && post.imageRef ? {image: imageFrom(post.imageRef, i.image?.alt)} : {}),
     }))
@@ -408,7 +416,7 @@ export function LinkPageItemsInput(props: ArrayOfObjectsInputProps) {
                           {postResults.map((p) => (
                             <Button
                               key={p._id}
-                              text={usedPosts.has(p._id) ? `✓ ${p.title}` : p.title}
+                              text={`${usedPosts.has(p._id) ? '✓ ' : ''}${p.title}${p.scheduled ? ` (scheduled ${new Date(p.scheduled).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})})` : ''}`}
                               title={usedPosts.has(p._id) ? 'Already on a card' : p.title}
                               mode="bleed"
                               fontSize={1}
