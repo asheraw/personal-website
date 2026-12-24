@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { client } from "@/sanity/lib/client";
 import { urlFor } from "@/sanity/lib/image";
+import { writeClient } from "@/sanity/lib/write-client";
 import { LINK_PAGE_QUERY } from "@/sanity/lib/queries";
 import { ConfigureSiteChrome } from "@/components/asher/SiteChromeConfig";
 
@@ -34,9 +35,13 @@ type SiteSettings = {
   defaultAuthor?: { name?: string; image?: { asset?: { _ref: string } } };
 };
 
+// On a local machine only, show unpublished changes and scheduled posts, so the page can be
+// screenshotted before they go out. The live site only ever reads published content.
+const linkClient = process.env.NODE_ENV === "development" ? writeClient.withConfig({ perspective: "drafts" }) : client;
+
 async function getData() {
   const [linkPage, settings] = await Promise.all([
-    client.fetch<{ items?: LinkItem[] } | null>(LINK_PAGE_QUERY),
+    linkClient.fetch<{ items?: LinkItem[] } | null>(LINK_PAGE_QUERY),
     client.fetch<SiteSettings>(`*[_type == "siteSettings"][0]{siteDescription, defaultAuthor->{name, image}}`),
   ]);
   return { items: linkPage?.items ?? [], settings };
