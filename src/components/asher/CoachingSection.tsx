@@ -60,8 +60,8 @@ export function CoachingSection() {
           <Reveal delay={0.05} className="order-2 lg:order-1">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-amber-faint">
               <img
-                src="/asher/coaching-mic.png"
-                alt="Vintage chrome microphone in warm spotlight"
+                src="/asher/coaching-workshop.jpg"
+                alt="Asher Aw speaking to a full room at a speakers event in 2024"
                 className="h-full w-full object-cover"
               />
               <div

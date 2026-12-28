@@ -61,8 +61,8 @@ export function FaithSection() {
               {/* Light beam image */}
               <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-amber-faint sm:col-span-2 lg:col-span-1">
                 <img
-                  src="/asher/faith-light.png"
-                  alt="A single ray of warm golden light in a dark space"
+                  src="/asher/faith-jesus-2026.jpg"
+                  alt="Asher Aw as Jesus speaking to a young man, Easter 2026"
                   className="h-full w-full object-cover"
                 />
                 <div
@@ -76,7 +76,7 @@ export function FaithSection() {
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
                   <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
-                    / scene_04 · light
+                    / scene_04 · Easter 2026
                   </p>
                   <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">
                     ACT III

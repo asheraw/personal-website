@@ -84,7 +84,7 @@ export function BootHero() {
   }, [booted]);
 
   return (
-    <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-stage px-5 pt-20 sm:px-8 lg:px-12">
+    <section id="top" className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-stage px-5 pb-16 pt-20 sm:px-8 lg:px-12 lg:pb-0">
       <div className="absolute inset-0 bg-grid-paper opacity-60" aria-hidden />
       <SpotlightBeam />
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.08] mix-blend-overlay" aria-hidden />
@@ -110,9 +110,9 @@ export function BootHero() {
               <a href="#stage" className="inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight">Enter the Stage</a>
             </div>
           </div>
-          <motion.div initial={{ opacity: 0, scale: 1.02 }} animate={booted ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }} className="relative hidden lg:block">
+          <motion.div initial={{ opacity: 0, scale: 1.02 }} animate={booted ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }} className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
             <button type="button" onClick={() => { track({ action: "theme_toggle", category: "ui", label: theme === "dark" ? "dark_to_light" : "light_to_dark" }); toggleTheme(); }} className="group relative block aspect-[4/5] w-full overflow-hidden rounded-2xl border border-amber-faint text-left transition-all hover:border-spotlight/50" aria-label={theme === "dark" ? "Turn on the lights" : "Turn off the lights"} title={theme === "dark" ? "Turn on the lights" : "Turn off the lights"}>
-              <img src="/asher/hero-stage.png" alt="Empty theatre stage with a single dramatic spotlight — click to toggle lights" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <img src="/asher/stage-jesus-2026.jpg" alt="Asher Aw on stage as Jesus speaking with a kneeling woman, Easter 2026" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <div className="absolute inset-0 transition-opacity" style={{ background: theme === "dark" ? "linear-gradient(180deg, rgba(10,8,7,0.0) 0%, rgba(10,8,7,0.25) 60%, rgba(10,8,7,0.85) 100%)" : "linear-gradient(180deg, rgba(250,246,238,0.0) 0%, rgba(250,246,238,0.15) 60%, rgba(250,246,238,0.65) 100%)" }} />
               <div className="absolute inset-x-0 top-6 flex flex-col items-center gap-1.5">
                 <span className="inline-flex items-center gap-2 rounded-full border border-spotlight/40 bg-stage/70 px-3 py-1.5 font-mono-stage text-[10px] uppercase tracking-[0.22em] text-spotlight backdrop-blur-sm transition-all group-hover:bg-spotlight group-hover:text-stage">
@@ -121,10 +121,10 @@ export function BootHero() {
               </div>
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5">
                 <div>
-                  <p className="font-mono-stage text-[10px] uppercase tracking-[0.28em] text-spotlight/80">/ scene_01</p>
-                  <p className="mt-1 font-display text-lg italic text-ivory">The story begins.</p>
+                  <p className="font-mono-stage text-[10px] uppercase tracking-[0.28em] text-spotlight/80">/ Easter 2026</p>
+                  <p className="mt-1 font-display text-lg italic text-ivory">Asher as Jesus</p>
                 </div>
-                <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">LIVE</span>
+                <span className="hidden font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60 sm:inline">On stage</span>
               </div>
               <span className="absolute left-3 top-3 h-5 w-5 border-l border-t border-spotlight/40" />
               <span className="absolute right-3 top-3 h-5 w-5 border-r border-t border-spotlight/40" />

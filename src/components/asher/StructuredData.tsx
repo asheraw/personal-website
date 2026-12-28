@@ -5,7 +5,7 @@ const personSchema = {
   "@type": "Person",
   name: "Asher Aw",
   url: SITE_URL,
-  image: `${SITE_URL}/asher/hero-stage.png`,
+  image: `${SITE_URL}/asher/stage-jesus-2026.jpg`,
   jobTitle: "Theatre Actor, Communications Coach, Storyteller",
   description: "Singapore-based theatre actor, communications coach, and storyteller with 15+ years in marketing and 10+ years on stage.",
   address: { "@type": "PostalAddress", addressLocality: "Singapore", addressCountry: "SG" },

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Drama, Crown, Users, ExternalLink } from "lucide-react";
 import { Reveal, Eyebrow, StatValue } from "./primitives";
-import { ROLES, STAGE_STATS, STAGE_PILLARS } from "./data";
+import { ROLES, STAGE_PHOTOS, STAGE_STATS, STAGE_PILLARS } from "./data";
 import { useTheme } from "./ThemeProvider";
 
 export function StageSection() {
@@ -20,10 +20,10 @@ export function StageSection() {
           </Reveal>
           <Reveal delay={0.1}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-amber-faint">
-              <img src="/asher/stage-spotlight.png" alt="Vintage brass theatre spotlight in warm amber light" className="h-full w-full object-cover" />
+              <img src="/asher/stage-cross-2026.jpg" alt="Asher Aw as Jesus on the cross, lit from behind, Easter 2026" className="h-full w-full object-cover" />
               <div className="absolute inset-0" style={{ background: theme === "dark" ? "linear-gradient(180deg, rgba(10,8,7,0.0) 40%, rgba(10,8,7,0.7) 100%)" : "linear-gradient(180deg, rgba(250,246,238,0.0) 40%, rgba(250,246,238,0.7) 100%)" }} />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">/ scene_02 · spotlight</p>
+                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">/ Jesus · Easter 2026</p>
                 <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">ACT I</span>
               </div>
             </div>
@@ -43,6 +43,25 @@ export function StageSection() {
           <Reveal>
             <h3 className="mb-6 font-display text-2xl font-semibold text-ivory sm:text-3xl">Selected Roles</h3>
           </Reveal>
+          <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {STAGE_PHOTOS.map((p, i) => {
+              const card = (
+                <>
+                  <div className="aspect-square overflow-hidden rounded-2xl border border-amber-faint">
+                    <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <p className="mt-3 font-display text-lg font-semibold text-ivory transition-colors group-hover:text-spotlight">{p.role}</p>
+                  <p className="mt-0.5 text-sm text-stone/70">{p.production}</p>
+                </>
+              );
+              return (
+                <Reveal key={p.src} delay={i * 0.05}>
+                  {p.href ? <a href={p.href} className="group block">{card}</a> : <div className="group">{card}</div>}
+                </Reveal>
+              );
+            })}
+          </div>
+          <p className="-mt-3 mb-8 text-xs text-stone/60">Church production photos and stills: City Harvest Church.</p>
           <div className="overflow-hidden rounded-2xl border border-amber-faint">
             <div className="hidden grid-cols-[60px_1fr_auto] gap-6 border-b border-amber-faint bg-stage/60 px-6 py-4 font-mono-stage text-[10px] uppercase tracking-[0.22em] text-stone/60 sm:grid">
               <span>#</span><span>Role</span><span className="text-right">Years</span>
