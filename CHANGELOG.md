@@ -24,6 +24,7 @@ picking up the project cold. For *why* something works the way it does, or what 
 - Text links that leave the site show a small external icon (pages, blog posts, accordions, the Jesus year links).
 - Divider lines on Studio pages (such as /services) run across the whole page. Blog posts keep the column-width line.
 - Masonry photo captions are 12px instead of 10px.
+- Image galleries in Studio have a new "Photo row" display style: every photo in one row, no lightbox.
 - The homepage refreshes after a scheduled post is published.
 - Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
 

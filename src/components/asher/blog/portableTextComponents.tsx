@@ -9,6 +9,7 @@ import { ExternalIcon } from "@/components/asher/ExternalIcon";
 import { Accordion } from "@/components/asher/blog/Accordion";
 import { AccordionGroup } from "@/components/asher/blog/AccordionGroup";
 import { LogoRow } from "@/components/asher/blog/LogoRow";
+import { PhotoRow } from "@/components/asher/blog/PhotoRow";
 import { ImageCarousel, type DisplayStyle, type GalleryImage } from "@/components/asher/blog/ImageCarousel";
 import { LineArt } from "@/components/asher/blog/ImageLightbox";
 import { SizedImage, type DisplaySize, type FloatDirection } from "@/components/asher/blog/SizedImage";
@@ -250,6 +251,7 @@ export const postBodyComponents: PortableTextComponents = {
             ]
           : additional;
         if (value.displayStyle === "logos") return <LogoRow images={images} />;
+        if (value.displayStyle === "row") return <PhotoRow images={images} />;
         // Matches the schema's own initialValue -- an automatic display
         // style, not one that needs the reader to click through.
         const mode: DisplayStyle =
