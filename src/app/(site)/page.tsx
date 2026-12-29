@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { ConfigureSiteChrome, type Mode } from "@/components/asher/SiteChromeConfig";
-import { BootHero } from "@/components/asher/BootHero";
+import { Hero } from "@/components/asher/Hero";
 import { ThreePillars } from "@/components/asher/ThreePillars";
 import { StageSection } from "@/components/asher/StageSection";
 import { CoachingSection } from "@/components/asher/CoachingSection";
@@ -50,7 +50,7 @@ export default function Home() {
           <PlayMode />
         ) : (
           <>
-            <BootHero />
+            <Hero />
             <ThreePillars />
             <StageSection />
             <CoachingSection />

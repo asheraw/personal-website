@@ -10,9 +10,8 @@ import { track } from "@/lib/analytics";
 
 const NAV = []; // No nav links — hamburger menu removed
 
-// Once-per-day nudge pointing at the theme toggle -- same storage pattern as
-// BootHero's once-a-day boot animation (a plain date-string comparison,
-// not a session flag, so it persists across refreshes and resets itself
+// Once-per-day nudge pointing at the theme toggle -- a plain date-string comparison in localStorage,
+// (not a session flag, so it persists across refreshes and resets itself
 // the moment a new calendar day starts).
 const HINT_STORAGE_KEY = "asheraw-theme-hint-shown-date";
 
@@ -59,8 +58,7 @@ export function SiteHeader() {
 
   // useLayoutEffect (not useEffect) so this resolves before first paint --
   // otherwise a visitor who's already dismissed the hint today would still
-  // see it flash for a frame on every page load. Same reasoning as
-  // BootHero's boot-overlay check.
+  // see it flash for a frame on every page load.
   useLayoutEffect(() => {
     if (!hasHintShownToday()) setShowHint(true);
   }, []);

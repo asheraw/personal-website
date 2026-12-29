@@ -18,7 +18,7 @@ const PILLARS = [
     n: "01",
     icon: Drama,
     label: "Theatre",
-    body: "10+ years on the Christian theatre stage.",
+    body: "20+ years on stage, in church and beyond.",
   },
   {
     n: "02",

@@ -7,7 +7,7 @@ const personSchema = {
   url: SITE_URL,
   image: `${SITE_URL}/asher/stage-jesus-2026.jpg`,
   jobTitle: "Theatre Actor, Communications Coach, Storyteller",
-  description: "Singapore-based theatre actor, communications coach, and storyteller with 15+ years in marketing and 10+ years on stage.",
+  description: "Singapore-based theatre actor, communications coach, and storyteller with 15+ years in marketing and 20+ years on stage.",
   address: { "@type": "PostalAddress", addressLocality: "Singapore", addressCountry: "SG" },
   nationality: "Singaporean",
   knowsAbout: ["Theatre Acting", "Public Speaking", "Storytelling", "Personal Branding", "Content Creation", "Corporate Training", "Communication Skills", "AI-Assisted Content Creation"],

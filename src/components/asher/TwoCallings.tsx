@@ -63,7 +63,7 @@ export function TwoCallings() {
                 The Stage
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-stone/75">
-                Ten years of theatre. Easter productions as Jesus. Live
+                Over 20 years of theatre. Easter productions as Jesus. Live
                 audiences, ensemble work, directing — performance as an act of
                 service.
               </p>
