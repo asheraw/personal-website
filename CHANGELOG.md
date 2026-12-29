@@ -22,6 +22,8 @@ picking up the project cold. For *why* something works the way it does, or what 
 - Accordions use the browser's own `<details>`, so they open even when the page's JavaScript has not loaded.
 - Image galleries in Studio have a new "Logo row" display style: client logos on white tiles.
 - Text links that leave the site show a small external icon (pages, blog posts, accordions, the Jesus year links).
+- Divider lines on Studio pages (such as /services) run across the whole page. Blog posts keep the column-width line.
+- Masonry photo captions are 12px instead of 10px.
 - The homepage refreshes after a scheduled post is published.
 - Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
 

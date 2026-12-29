@@ -257,7 +257,7 @@ function MasonryGrid({ images, size }: { images: GalleryImage[]; size: DisplaySi
               />
             </button>
             {img.caption && (
-              <figcaption className="mt-1.5 text-center font-mono-stage text-[10px] uppercase tracking-[0.18em] text-stone/60">
+              <figcaption className="mt-1.5 text-center font-mono-stage text-xs uppercase tracking-[0.18em] text-stone/60">
                 {img.caption}
               </figcaption>
             )}

@@ -78,11 +78,19 @@ export default async function StaticPage({ params }: PageProps) {
 
   // h2s get anchor ids (e.g. /services#acting-on-stage) the same way blog posts do.
   const headings = extractH2Checkpoints(page.body);
-  const postBodyComponents = createPostBodyComponents(new Map(headings.map((h) => [h.key, h.id])), headings);
+  const baseComponents = createPostBodyComponents(new Map(headings.map((h) => [h.key, h.id])), headings);
+  const postBodyComponents = {
+    ...baseComponents,
+    types: {
+      ...baseComponents.types,
+      // Section lines run edge to edge on pages. <main> clips the scrollbar's width.
+      divider: () => <hr className="clear-both my-12 ml-[calc(50%-50vw)] w-screen border-amber-faint" />,
+    },
+  };
   const heroAreas = resolveAreas(page.heroImage?.areas, headings);
 
   return (
-    <main id="main-content" className="relative min-h-screen bg-stage px-5 pt-28 pb-24 text-ivory sm:px-8 sm:pt-32">
+    <main id="main-content" className="relative min-h-screen overflow-x-clip bg-stage px-5 pt-28 pb-24 text-ivory sm:px-8 sm:pt-32">
       <div
         className="pointer-events-none absolute inset-0"
         aria-hidden
