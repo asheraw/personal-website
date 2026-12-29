@@ -19,6 +19,7 @@ picking up the project cold. For *why* something works the way it does, or what 
 - **Footer (every page):** new tagline, Theatre links that go to different places, Testimonials link, "Singapore · 1984" removed.
 - **Blog:** a "New here? Start with these" row of 3 posts (slugs in `blog/page.tsx`) and a link to coaching under the intro. `/services`, other Studio pages and the blog intro now show unpublished Studio drafts when running locally.
 - In Studio pages and posts, a WhatsApp link with a ready-written message (`wa.me/...?text=`) shows as a button.
+- Accordions use the browser's own `<details>`, so they open even when the page's JavaScript has not loaded.
 - The homepage refreshes after a scheduled post is published.
 - Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
 
