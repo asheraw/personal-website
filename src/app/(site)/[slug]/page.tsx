@@ -4,6 +4,7 @@ import Image from "next/image";
 import { PortableText } from "@portabletext/react";
 import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
+import { writeClient } from "@/sanity/lib/write-client";
 import { PAGE_BY_SLUG_QUERY } from "@/sanity/lib/queries";
 import { createPostBodyComponents } from "@/components/asher/blog/portableTextComponents";
 import { extractH2Checkpoints } from "@/lib/portableText";
@@ -40,6 +41,10 @@ type PageProps = {
 };
 
 async function getPage(slug: string) {
+  // On a local machine, show unpublished changes, same as /link. Visitors only ever get published content.
+  if (process.env.NODE_ENV === "development") {
+    return writeClient.withConfig({ perspective: "drafts" }).fetch<Page | null>(PAGE_BY_SLUG_QUERY, { slug });
+  }
   const { data } = await sanityFetch({ query: PAGE_BY_SLUG_QUERY, params: { slug } });
   return data as Page | null;
 }

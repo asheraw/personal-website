@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getDefaultSocialImage } from "@/lib/defaultSocialImage";
 import { client } from "@/sanity/lib/client";
+import { writeClient } from "@/sanity/lib/write-client";
 import {
   PAGINATED_POSTS_QUERY,
   POSTS_COUNT_QUERY,
@@ -10,8 +11,10 @@ import {
   BLOG_CATEGORIES_WITH_POSTS_QUERY,
   COMMENT_STATS_QUERY,
   FEATURED_TESTIMONIALS_QUERY,
+  START_HERE_POSTS_QUERY,
   type PostSummary,
 } from "@/sanity/lib/queries";
+import { StartHere, type StartHerePost } from "@/components/asher/blog/StartHere";
 import { BlogPostList } from "@/components/asher/blog/BlogPostList";
 import { BlogChrome } from "@/components/asher/blog/BlogChrome";
 import { BlogSearch, type SearchablePost } from "@/components/asher/blog/BlogSearch";
@@ -38,6 +41,14 @@ const FIRST_PAGE_SIZE = 8;
 const FALLBACK_BLOG_HEADING = "Dig The Mind of Asher";
 const FALLBACK_BLOG_TAGLINE =
   "Welcome to my blog, I'm currently going through a revamp so there's many things that are still a Work-In-Progress.";
+
+// The 3 posts a first-time visitor should read, in this order. Titles and images come from Studio;
+// a slug that no longer matches a published post is simply left out.
+const START_HERE_SLUGS = [
+  "camera-cringe-how-to-stop-and-overcome-it",
+  "not-ready-to-create-content-start-safely",
+  "from-content-burnout-to-content-flow",
+];
 
 // Re-check Sanity for new or edited posts at most once per minute,
 // instead of only ever showing what existed at the last deploy.
@@ -79,15 +90,18 @@ export default async function BlogPage() {
   // fetched first -- the featured post's own _id then feeds into the
   // exclude filter below, so it doesn't also show up a second time
   // further down the regular feed.
-  const [featuredPost, categories, settings, commentStats, testimonials] = await Promise.all([
+  const [featuredPost, categories, settings, commentStats, testimonials, startHere] = await Promise.all([
     client.fetch<PostSummary | null>(FEATURED_POST_QUERY),
     client.fetch<{ title: string; slug: string; count: number }[]>(BLOG_CATEGORIES_WITH_POSTS_QUERY),
-    client.fetch<{ blogHeading?: string; blogTagline?: string } | null>(
+    // On a local machine, show unpublished changes to the intro, same as /link.
+    (process.env.NODE_ENV === "development" ? writeClient.withConfig({ perspective: "drafts" }) : client).fetch<{ blogHeading?: string; blogTagline?: string } | null>(
       `*[_type == "siteSettings"][0]{blogHeading, blogTagline}`
     ),
     client.fetch<CommentStats>(COMMENT_STATS_QUERY),
     client.fetch<Testimonial[]>(FEATURED_TESTIMONIALS_QUERY),
+    client.fetch<StartHerePost[]>(START_HERE_POSTS_QUERY, { slugs: START_HERE_SLUGS }),
   ]);
+  const startHerePosts = START_HERE_SLUGS.flatMap((slug) => startHere.find((p) => p.slug === slug) ?? []);
   const blogHeading = settings?.blogHeading || FALLBACK_BLOG_HEADING;
   const blogTagline = settings?.blogTagline || FALLBACK_BLOG_TAGLINE;
   const excludeId = featuredPost?._id ?? "";
@@ -116,6 +130,13 @@ export default async function BlogPage() {
           className="font-display text-5xl font-semibold tracking-[-0.01em] text-ivory sm:text-6xl"
         />
         <p className="mt-4 max-w-xl whitespace-pre-wrap leading-relaxed text-stone/80">{blogTagline}</p>
+        <p className="mt-3">
+          <Link href="/services#coaching-in-person-or-online" className="text-ivory underline decoration-spotlight/50 underline-offset-4 transition-colors hover:text-spotlight">
+            Want help with your own videos? See how I can help
+          </Link>
+        </p>
+
+        <StartHere posts={startHerePosts} />
 
         <div className="mt-8 flex flex-wrap items-center gap-3">
           <BlogSearch posts={searchIndex} />

@@ -75,6 +75,13 @@ export const FEATURED_POST_QUERY = `
   *[_type == "post" && _id == *[_type == "siteSettings"][0].featuredPost._ref && !defined(trashedAt)][0] ${POST_SUMMARY_PROJECTION}
 `;
 
+// "Start here" row on /blog (slugs picked in blog/page.tsx).
+export const START_HERE_POSTS_QUERY = `
+  *[_type == "post" && slug.current in $slugs && !defined(trashedAt)]{
+    title, "slug": slug.current, mainImage
+  }
+`;
+
 // Comment social-proof section on /blog -- two honest counts, both scoped
 // to comments on *published* posts only (a comment sitting on a still-draft
 // post isn't something a visitor could ever actually see or verify, so
