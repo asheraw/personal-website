@@ -2,26 +2,14 @@
 
 import { motion } from "framer-motion";
 import { Reveal, Eyebrow, StatValue } from "./primitives";
-import { CyclingWordSlot, useCyclingIndex } from "./CyclingCallingWord";
 import { GLANCE_STATS, BRANDS } from "./data";
 
-// Matches the real stat tiles below it verbatim -- "on Stage" and "in
-// Marketing" are the exact labels on two of the four GLANCE_STATS entries
-// (see data.ts), and "as Jesus" pulls the third. Deliberately excludes the
-// fourth stat ("100+ Workshops Facilitated") since it doesn't fit this
-// "Years ___" sentence shape. Same cycling pattern as ThreePillars/
-// TwoCallings rather than a new one-off, so the headline is a live
-// pointer at the actual numbers instead of a vague standalone line.
+// Only Play mode's "At a Glance" zone (PlaySections.tsx) still uses this cycling headline.
 // The full stop is part of each word so it can never wrap onto its own line.
-// Exported so Play mode's own "At a Glance" zone (PlaySections.tsx) can
-// drive an identical cycling headline from this exact array, rather than
-// hand-copying it -- the same drift this codebase has already been bitten
-// by once before with duplicated section copy.
 export const GLANCE_YEARS_WORDS = ["on Stage.", "in Marketing.", "as Jesus."];
 export const GLANCE_INTERVAL_MS = 1800;
 
 export function AtAGlance() {
-  const {index, reduceMotion} = useCyclingIndex(GLANCE_YEARS_WORDS.length, GLANCE_INTERVAL_MS);
   return (
     <section
       id="glance"
@@ -38,15 +26,7 @@ export function AtAGlance() {
           <Reveal>
             <Eyebrow index="05" label="At a Glance" />
             <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-ivory sm:text-5xl xl:text-6xl text-balance">
-              Years{" "}
-              {/* Phrase gets its own line beside the stats, so the heading keeps one height as it cycles */}
-              <br className="hidden lg:block" />
-              <CyclingWordSlot
-                words={GLANCE_YEARS_WORDS}
-                index={index}
-                reduceMotion={reduceMotion}
-                wordClassName="italic text-spotlight-gradient"
-              />
+              My Work in Numbers
             </h2>
 
             {/* Brands */}

@@ -54,9 +54,9 @@ export const STAGE_STATS: Stat[] = [
 ];
 
 export const GLANCE_STATS: Stat[] = [
-  { value: "15+", label: "Years in Marketing" },
   { value: "20+", label: "Years on Stage" },
-  { value: "10+", label: "Years as Jesus" },
+  { value: "50+", label: "Live Performances" },
+  { value: "15+", label: "Years in Marketing" },
   { value: "100+", label: "Workshops Run" },
 ];
 

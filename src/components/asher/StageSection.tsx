@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
-import { Reveal, Eyebrow, StatValue } from "./primitives";
-import { STAGE_PHOTOS, STAGE_STATS } from "./data";
+import { Reveal, Eyebrow } from "./primitives";
+import { STAGE_PHOTOS } from "./data";
 
 export function StageSection() {
   return (
@@ -30,16 +30,6 @@ export function StageSection() {
               </div>
             </div>
           </Reveal>
-        </div>
-        <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-amber-faint bg-amber-faint sm:grid-cols-4">
-          {STAGE_STATS.map((stat, i) => (
-            <Reveal key={i} delay={i * 0.05}>
-              <div className="h-full bg-stage p-6 sm:p-8">
-                <p className="font-display text-3xl font-semibold text-spotlight-gradient sm:text-4xl text-balance"><StatValue value={stat.value} /></p>
-                <p className="mt-2 font-mono-stage text-[13px] uppercase tracking-[0.12em] text-stone">{stat.label}</p>
-              </div>
-            </Reveal>
-          ))}
         </div>
         <div className="mt-16">
           <Reveal>
