@@ -37,11 +37,35 @@ export const ROLES: Role[] = [
 
 export type StagePhoto = { src: string; alt: string; role: string; production: string; href?: string };
 
+// Newest first. href: a blog post when there is one, otherwise the recording.
 export const STAGE_PHOTOS: StagePhoto[] = [
-  { src: "/asher/role-chancellor.jpg", alt: "Asher Aw as Right Chancellor Huo Zheng, arm raised, in a green silk robe", role: "Huo Zheng", production: "The Light of the Star, Christmas 2026" },
+  { src: "/asher/role-chancellor.jpg", alt: "Asher Aw as Right Chancellor Huo Zheng, arm raised, in a green silk robe", role: "Huo Zheng", production: "The Light of the Star, Christmas 2026", href: "https://www.youtube.com/watch?v=rUPF9YqYFz4" },
+  { src: "/asher/role-jesus.jpg", alt: "Asher Aw as Jesus, smiling, in a white robe", role: "Jesus", production: "Easter, 2015 to today", href: "#jesus" },
   { src: "/asher/role-joseph.jpg", alt: "Asher Aw as Joseph in a blue striped robe", role: "Joseph", production: "The Boy Who Cried Wolf, Christmas 2024", href: "/blog/christmas-2024-the-boy-who-cried-wolf" },
   { src: "/asher/role-dylan.jpg", alt: "Asher Aw as Dylan Cheng in knight's armour", role: "Dylan Cheng", production: "The Quest, Christmas 2015", href: "/blog/christmas-2015-the-quest-a-christmas-adventure" },
+  { src: "/asher/role-watchmaker.jpg", alt: "Asher Aw as the Watchmaker, with grey hair and round glasses, pointing up beside an alarm clock", role: "The Watchmaker", production: "Christmas 2014", href: "/blog/christmas-2014-12-lines-of-the-watchmaker" },
   { src: "/asher/role-detective-lee.jpg", alt: "Asher Aw as Detective Lee in a scene from a murder mystery", role: "Detective Lee", production: "Drama Fest 2014" },
+  { src: "/asher/role-huat-ge.jpg", alt: "Asher Aw as Huat Ge, laughing, with a scar on his cheek and a goatee", role: "Huat Ge", production: "Father's Day 2014", href: "https://www.youtube.com/watch?v=TmyZERpRtiU&t=700s" },
+  { src: "/asher/role-judas.jpg", alt: "Asher Aw as Judas, clutching a bag of money", role: "Judas", production: "The Third Day, Easter 2014", href: "/blog/my-confession-5-minutes-as-judas" },
+  { src: "/asher/role-max.jpg", alt: "Asher Aw as Max, shouting, in a green jacket with buckles", role: "Max", production: "Christmas at Pooperwick, Christmas 2013", href: "https://www.youtube.com/watch?v=KMJQcxeocIQ&t=420s" },
+  { src: "/asher/role-sme-man.jpg", alt: "Asher Aw as SME Man in a silver coat and tie", role: "SME Man", production: "Mother's Day 2013", href: "https://www.youtube.com/watch?v=WMO9S2RDdOs&t=314s" },
+  { src: "/asher/role-possessed-man.jpg", alt: "Asher Aw as the demon-possessed man, screaming as demons grab him", role: "Demon-Possessed Man", production: "Crossroads, Easter 2013", href: "https://www.youtube.com/watch?v=xJziwF6kOh8&t=420s" },
+  { src: "/asher/role-manager.jpg", alt: "Asher Aw as the hotel Manager in a black suit and gold tie", role: "The Manager", production: "Because It's Christmas, Christmas 2012", href: "https://www.youtube.com/watch?v=MznoBm6cblE&t=165s" },
+];
+
+// Easter recordings of Asher as Jesus, newest first. No 2020 recording.
+export const JESUS_RECORDINGS: { year: number; videoId: string }[] = [
+  { year: 2026, videoId: "GXstOvFpk8s" },
+  { year: 2025, videoId: "qxci0-YwPDU" },
+  { year: 2024, videoId: "t78AxS1xXA8" },
+  { year: 2023, videoId: "Aa8L7ykV4bk" },
+  { year: 2022, videoId: "YJreZtkVp9c" },
+  { year: 2021, videoId: "Lo4nLEbunSc" },
+  { year: 2019, videoId: "wIwM5cj2_MQ" },
+  { year: 2018, videoId: "-7kMFceUKyo" },
+  { year: 2017, videoId: "z9QrsP1pErk" },
+  { year: 2016, videoId: "5XRsknD089U" },
+  { year: 2015, videoId: "9JMw49sn2qg" },
 ];
 
 export type Stat = { value: string; label: string; detail?: string };

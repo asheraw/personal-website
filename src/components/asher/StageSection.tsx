@@ -1,9 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
 import { Reveal, Eyebrow } from "./primitives";
-import { STAGE_PHOTOS } from "./data";
+import { JESUS_RECORDINGS, STAGE_PHOTOS } from "./data";
 
 export function StageSection() {
   return (
@@ -15,10 +14,17 @@ export function StageSection() {
           <Reveal delay={0.05}>
             <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl text-balance">The Stage Helped to Shape Me</h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/85 sm:text-lg">I&rsquo;ve been acting for more than 20 years, many of them in Christian theatre productions. I play roles with real feeling, in stories that mean something. I&rsquo;ve also directed church drama productions since 2014.</p>
-            <div className="mt-8 max-w-2xl border-l-2 border-spotlight pl-5 sm:pl-6">
+            <div id="jesus" className="mt-8 max-w-2xl scroll-mt-28 border-l-2 border-spotlight pl-5 sm:pl-6">
               <h3 className="font-display text-2xl font-semibold text-ivory sm:text-3xl">Playing Jesus since 2015</h3>
-              <p className="mt-2 text-base leading-relaxed text-foreground/85 sm:text-lg">I still play Jesus in Easter productions today. The photo here is from Easter 2026.</p>
-              <a href="https://www.youtube.com/watch?v=9JMw49sn2qg" target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-base text-ivory underline decoration-spotlight/50 underline-offset-4 transition-colors hover:text-spotlight">Watch my first performance as Jesus <ExternalLink size={16} /></a>
+              <p className="mt-2 text-base leading-relaxed text-foreground/85 sm:text-lg">I still play Jesus in Easter productions today.</p>
+              <p className="mt-4 text-base text-foreground/85 sm:text-lg">Watch my performances as Jesus:</p>
+              <ul className="mt-1 flex flex-wrap gap-x-4">
+                {JESUS_RECORDINGS.map((r) => (
+                  <li key={r.year}>
+                    <a href={`https://www.youtube.com/watch?v=${r.videoId}`} target="_blank" rel="noreferrer" aria-label={`Watch Easter ${r.year} on YouTube (opens in a new window)`} className="inline-block py-2 text-base text-ivory underline decoration-spotlight/50 underline-offset-4 transition-colors hover:text-spotlight">{r.year}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
           <Reveal delay={0.1}>
@@ -31,12 +37,13 @@ export function StageSection() {
             </div>
           </Reveal>
         </div>
-        <div className="mt-16">
+        <div id="roles" className="mt-16 scroll-mt-28">
           <Reveal>
             <h3 className="mb-6 font-display text-2xl font-semibold text-ivory sm:text-3xl">Some of My Roles</h3>
           </Reveal>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {STAGE_PHOTOS.map((p, i) => {
+          {/* One Reveal for the whole row: per-card ones hide the peeking card that shows phones it swipes. */}
+          <Reveal className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-x-4 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6">
+            {STAGE_PHOTOS.map((p) => {
               const card = (
                 <>
                   <div className="aspect-square overflow-hidden rounded-2xl border border-amber-faint">
@@ -46,13 +53,14 @@ export function StageSection() {
                   <p className="mt-0.5 text-base text-stone">{p.production}</p>
                 </>
               );
+              const external = p.href?.startsWith("http");
               return (
-                <Reveal key={p.src} delay={i * 0.05}>
-                  {p.href ? <a href={p.href} className="group block">{card}</a> : <div className="group">{card}</div>}
-                </Reveal>
+                <div key={p.src} className="w-[38vw] shrink-0 snap-start sm:w-auto">
+                  {p.href ? <a href={p.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className="group block">{card}</a> : <div className="group">{card}</div>}
+                </div>
               );
             })}
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

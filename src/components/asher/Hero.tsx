@@ -13,8 +13,6 @@ export function Hero({ latestPost }: { latestPost: { title: string; slug: string
       <div className="absolute inset-0 bg-grid-paper opacity-60" aria-hidden />
       <SpotlightBeam />
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.08] mix-blend-overlay" aria-hidden />
-      <div className="pointer-events-none absolute left-5 top-20 hidden font-mono-stage text-[13px] uppercase tracking-[0.3em] text-stone sm:left-8 sm:block lg:left-12">Based in Singapore</div>
-      <div className="pointer-events-none absolute right-5 top-20 hidden font-mono-stage text-[13px] uppercase tracking-[0.3em] text-stone sm:right-8 sm:block lg:right-12">asheraw.com</div>
       <div className="relative z-10 mx-auto w-full max-w-[1500px]">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div>

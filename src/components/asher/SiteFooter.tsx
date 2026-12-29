@@ -9,9 +9,9 @@ import { track } from "@/lib/analytics";
 type StoryNav = { title: string; links: { label: string; href: string }[] };
 
 const STORY_NAV: StoryNav[] = [
-  { title: "Stage", links: [{ label: "Theatre", href: "/#stage" }, { label: "My Roles", href: "/#stage" }, { label: "Directing", href: "/#stage" }] },
+  { title: "Theatre", links: [{ label: "Playing Jesus", href: "/#jesus" }, { label: "My Roles", href: "/#roles" }, { label: "Faith", href: "/#faith" }] },
   { title: "Work with me", links: [{ label: "Coaching", href: "/services#coaching-in-person-or-online" }, { label: "Websites & Marketing", href: "/services#websites-marketing-and-social-media" }, { label: "Speaking & Training", href: "/services#speaking-and-corporate-training" }, { label: "Acting", href: "/services#acting-on-stage" }, { label: "On Camera", href: "/services#acting-on-camera" }, { label: "Consultation", href: "/services#consultation-and-strategising" }, { label: "All Services", href: "/services" }] },
-  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "Faith", href: "/#faith" }] },
+  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "Testimonials", href: "/#testimonials" }, { label: "At a Glance", href: "/#glance" }] },
   { title: "Connect", links: [{ label: "WhatsApp", href: CONTACT_INFO.whatsappUrl }, { label: "Email", href: `mailto:${CONTACT_INFO.email}` }, { label: "Book a Session", href: "/#contact" }] },
 ];
 
@@ -42,9 +42,8 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[1500px]">
         <div className="flex flex-col gap-6 border-b border-amber-faint pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono-stage text-[13px] uppercase tracking-[0.3em] text-spotlight">Singapore · 1984</p>
-            <h3 className="mt-3 font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl text-balance">Asher <span className="text-spotlight">Aw</span></h3>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-stone">Actor. Coach. Storyteller. I help people share their ideas clearly.</p>
+            <h3 className="font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl text-balance">Asher <span className="text-spotlight">Aw</span></h3>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-stone">I&rsquo;m a theatre actor and communications coach. I help you know what to say on camera, and say it like yourself.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {SOCIALS.map((s) => (
