@@ -94,6 +94,7 @@ export async function GET(request: NextRequest) {
     if (published) {
       revalidatePath("/blog");
       revalidatePath("/link");
+      revalidatePath("/"); // the homepage hero links to the newest post
     }
 
     return NextResponse.json({ success: true, checked: dueDrafts.length, published, errors });

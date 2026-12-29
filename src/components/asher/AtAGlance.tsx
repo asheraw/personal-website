@@ -37,8 +37,10 @@ export function AtAGlance() {
           {/* Left — heading + brands */}
           <Reveal>
             <Eyebrow index="05" label="At a Glance" />
-            <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
+            <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-ivory sm:text-5xl xl:text-6xl">
               Years{" "}
+              {/* Phrase gets its own line beside the stats, so the heading keeps one height as it cycles */}
+              <br className="hidden lg:block" />
               <CyclingWordSlot
                 words={GLANCE_YEARS_WORDS}
                 index={index}
