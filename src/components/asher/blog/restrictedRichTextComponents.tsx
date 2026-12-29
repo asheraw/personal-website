@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExternalIcon } from "@/components/asher/ExternalIcon";
 import { type PortableTextComponents } from "@portabletext/react";
 
 // The exact restricted block config in blockContentType.ts's
@@ -36,6 +37,7 @@ export const restrictedRichTextComponents: PortableTextComponents = {
           rel={openInNewTab ? "noreferrer" : undefined}
         >
           {children}
+          {isExternal && <ExternalIcon />}
         </Link>
       );
     },

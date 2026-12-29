@@ -21,6 +21,7 @@ picking up the project cold. For *why* something works the way it does, or what 
 - In Studio pages and posts, a WhatsApp link with a ready-written message (`wa.me/...?text=`) shows as a button.
 - Accordions use the browser's own `<details>`, so they open even when the page's JavaScript has not loaded.
 - Image galleries in Studio have a new "Logo row" display style: client logos on white tiles.
+- Text links that leave the site show a small external icon (pages, blog posts, accordions, the Jesus year links).
 - The homepage refreshes after a scheduled post is published.
 - Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
 

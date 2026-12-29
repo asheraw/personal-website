@@ -5,6 +5,7 @@ import { CodeBlock } from "@/components/asher/blog/CodeBlock";
 import { ContactPills } from "@/components/asher/ContactPills";
 import { urlFor } from "@/sanity/lib/image";
 import { resolveAreas, type ImageArea } from "@/lib/imageAreas";
+import { ExternalIcon } from "@/components/asher/ExternalIcon";
 import { Accordion } from "@/components/asher/blog/Accordion";
 import { AccordionGroup } from "@/components/asher/blog/AccordionGroup";
 import { LogoRow } from "@/components/asher/blog/LogoRow";
@@ -179,6 +180,7 @@ export const postBodyComponents: PortableTextComponents = {
           rel={openInNewTab ? "noreferrer" : undefined}
         >
           {children}
+          {isExternal && <ExternalIcon />}
         </Link>
       );
     },
@@ -214,6 +216,7 @@ export const postBodyComponents: PortableTextComponents = {
           rel="sponsored noreferrer"
         >
           {children}
+          <ExternalIcon />
         </Link>
       );
     },

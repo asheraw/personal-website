@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
+import { ExternalIcon } from "@/components/asher/ExternalIcon";
 import { Reveal, Eyebrow } from "./primitives";
 import { JESUS_RECORDINGS, STAGE_PHOTOS } from "./data";
 
@@ -22,7 +23,7 @@ export function StageSection() {
               <ul className="mt-1 flex flex-wrap gap-x-4">
                 {JESUS_RECORDINGS.map((r) => (
                   <li key={r.year}>
-                    <a href={`https://www.youtube.com/watch?v=${r.videoId}`} target="_blank" rel="noreferrer" aria-label={`Watch Easter ${r.year} on YouTube (opens in a new window)`} className="inline-block py-2 text-base text-ivory underline decoration-spotlight/50 underline-offset-4 transition-colors hover:text-spotlight">{r.year}</a>
+                    <a href={`https://www.youtube.com/watch?v=${r.videoId}`} target="_blank" rel="noreferrer" aria-label={`Watch Easter ${r.year} on YouTube (opens in a new window)`} className="inline-block py-2 text-base text-ivory underline decoration-spotlight/50 underline-offset-4 transition-colors hover:text-spotlight">{r.year}<ExternalIcon /></a>
                   </li>
                 ))}
               </ul>
