@@ -157,6 +157,19 @@ export const postBodyComponents: PortableTextComponents = {
       // in a new tab by default, same as always, unless a writer
       // deliberately turns this on for a specific link.
       const openInNewTab = isExternal && !value?.openInSameTab;
+      // A WhatsApp link with a ready-written message is a call to action, so it shows as a button.
+      if (/^https:\/\/wa\.me\/\d+\?text=/.test(href)) {
+        return (
+          <a
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center rounded-full bg-spotlight px-6 py-2.5 text-base font-semibold leading-snug text-stage transition-transform hover:scale-[1.03] [&_*]:text-stage"
+          >
+            {children}
+          </a>
+        );
+      }
       return (
         <Link
           href={href}

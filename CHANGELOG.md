@@ -18,6 +18,7 @@ picking up the project cold. For *why* something works the way it does, or what 
 - **Feedback:** 12 quotes copied from `/services` (5 LinkedIn, 7 class or live-training comments); a swipeable row on phones. Edit in `HomeTestimonials.tsx`.
 - **Footer (every page):** new tagline, Theatre links that go to different places, Testimonials link, "Singapore · 1984" removed.
 - **Blog:** a "New here? Start with these" row of 3 posts (slugs in `blog/page.tsx`) and a link to coaching under the intro. `/services`, other Studio pages and the blog intro now show unpublished Studio drafts when running locally.
+- In Studio pages and posts, a WhatsApp link with a ready-written message (`wa.me/...?text=`) shows as a button.
 - The homepage refreshes after a scheduled post is published.
 - Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
 
