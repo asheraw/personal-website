@@ -103,7 +103,7 @@ export function ContactForm() {
     }
     if (parseInt(captchaAnswer, 10) !== captcha.a + captcha.b) {
       setStatus("error");
-      setErrorMsg("Please solve the math check correctly.");
+      setErrorMsg("That sum isn't right. Please try again.");
       return;
     }
 
@@ -128,7 +128,7 @@ export function ContactForm() {
     } catch {
       track({ action: "contact_form_submit", category: "contact", label: "network_error" });
       setStatus("error");
-      setErrorMsg("Network error — your message wasn't sent. Please use the email link below.");
+      setErrorMsg("Network error. Your message wasn't sent. Please use the email link below.");
     }
   }
 
@@ -137,7 +137,7 @@ export function ContactForm() {
       <div className="flex flex-col items-center justify-center rounded-2xl border border-spotlight/40 bg-spotlight/5 p-8 text-center">
         <CheckCircle2 className="mb-3 h-12 w-12 text-spotlight" />
         <h3 className="font-display text-xl font-semibold text-ivory">Message sent!</h3>
-        <p className="mt-2 max-w-sm text-sm text-stone/80">Thanks for reaching out. Asher will get back to you as soon as he can — usually within 1–2 days.</p>
+        <p className="mt-2 max-w-sm text-sm text-stone/80">Thanks for reaching out. I&rsquo;ll get back to you as soon as I can, usually within 1 to 2 days.</p>
         <button type="button" onClick={() => setStatus("idle")} className="mt-5 font-mono-stage text-[10px] uppercase tracking-[0.2em] text-spotlight hover:underline">Send another message</button>
       </div>
     );
@@ -158,7 +158,7 @@ export function ContactForm() {
           <Mail size={14} />
           Open in your email app
         </a>
-        <p className="mt-3 max-w-sm text-xs text-stone/50">This opens your email app with your message already filled in — just hit send.</p>
+        <p className="mt-3 max-w-sm text-xs text-stone/50">This opens your email app with your message already filled in. Just hit send.</p>
         <button
           type="button"
           onClick={() => {
@@ -212,7 +212,7 @@ export function ContactForm() {
       </div>
       <div className="space-y-2">
         <Label htmlFor="message" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Message <span className="text-spotlight">*</span></Label>
-        <Textarea id="message" name="message" required rows={5} defaultValue={lastSubmission?.message} placeholder="Tell Asher what you&rsquo;re working on, what you need help with, or what you&rsquo;d like to explore together..." className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40 resize-none" />
+        <Textarea id="message" name="message" required rows={5} defaultValue={lastSubmission?.message} placeholder="Tell me what you&rsquo;re working on and what you need help with..." className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40 resize-none" />
       </div>
       <div className="space-y-2">
         <Label htmlFor="captcha" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Quick check (helps stop spam) <span className="text-spotlight">*</span></Label>

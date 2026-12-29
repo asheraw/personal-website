@@ -12,12 +12,12 @@ export function Philosophy() {
     >
       <div className="relative mx-auto max-w-[1500px]">
         <Reveal>
-          <Eyebrow index="05" label="Personal Philosophy" />
+          <Eyebrow index="06" label="What I Believe" />
         </Reveal>
 
         <Reveal delay={0.05}>
           <h2 className="mt-6 max-w-4xl font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
-            Six quiet convictions.
+            Six Things I Believe
           </h2>
         </Reveal>
 
@@ -26,24 +26,7 @@ export function Philosophy() {
           {/* Principles script window */}
           <Reveal delay={0.08}>
             <div className="relative overflow-hidden rounded-2xl border border-amber-faint bg-stage/60">
-              <div className="flex items-center justify-between border-b border-amber-faint px-6 py-3">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-spotlight/40" />
-                  <span className="h-2 w-2 rounded-full bg-spotlight/30" />
-                  <span className="h-2 w-2 rounded-full bg-spotlight/20" />
-                </div>
-                <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">
-                  / philosophy.txt
-                </span>
-                <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">
-                  v.1.0
-                </span>
-              </div>
-
               <div className="p-6 sm:p-8">
-                <p className="mb-4 font-mono-stage text-[10px] uppercase tracking-[0.22em] text-spotlight/60">
-                  {"/* principles that hold, in any room */"}
-                </p>
                 <ul className="grid gap-0 sm:grid-cols-2">
                   {PRINCIPLES.map((text, i) => (
                     <motion.li
@@ -63,9 +46,6 @@ export function Philosophy() {
                     </motion.li>
                   ))}
                 </ul>
-                <p className="mt-4 font-mono-stage text-[10px] uppercase tracking-[0.22em] text-spotlight/60">
-                  {"/* end of file */"}
-                </p>
               </div>
             </div>
           </Reveal>
@@ -75,7 +55,7 @@ export function Philosophy() {
             <div className="flex h-full flex-col justify-between rounded-2xl border border-amber-faint bg-stage/40 p-8">
               <div>
                 <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">
-                  People often describe Asher as
+                  People often describe me as
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {PERSONALITY.map((p, i) => (

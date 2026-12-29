@@ -12,11 +12,12 @@ import { GLANCE_STATS, BRANDS } from "./data";
 // "Years ___" sentence shape. Same cycling pattern as ThreePillars/
 // TwoCallings rather than a new one-off, so the headline is a live
 // pointer at the actual numbers instead of a vague standalone line.
+// The full stop is part of each word so it can never wrap onto its own line.
 // Exported so Play mode's own "At a Glance" zone (PlaySections.tsx) can
 // drive an identical cycling headline from this exact array, rather than
 // hand-copying it -- the same drift this codebase has already been bitten
 // by once before with duplicated section copy.
-export const GLANCE_YEARS_WORDS = ["on Stage", "in Marketing", "as Jesus"];
+export const GLANCE_YEARS_WORDS = ["on Stage.", "in Marketing.", "as Jesus."];
 export const GLANCE_INTERVAL_MS = 1800;
 
 export function AtAGlance() {
@@ -35,7 +36,7 @@ export function AtAGlance() {
         <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           {/* Left — heading + brands */}
           <Reveal>
-            <Eyebrow index="04" label="At a Glance" />
+            <Eyebrow index="05" label="At a Glance" />
             <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.15] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
               Years{" "}
               <CyclingWordSlot
@@ -44,13 +45,12 @@ export function AtAGlance() {
                 reduceMotion={reduceMotion}
                 wordClassName="italic text-spotlight-gradient"
               />
-              .
             </h2>
 
             {/* Brands */}
             <div className="mt-10">
               <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">
-                Brands worked with
+                Brands I&rsquo;ve worked with
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {BRANDS.map((b) => (

@@ -34,6 +34,8 @@ export async function GET(request: NextRequest) {
   // page in one call, route-group folders like `(site)` included --
   // revalidatePath operates on the real URL, not the file-system path.
   revalidatePath("/blog");
+  // The homepage hero links to the newest post.
+  revalidatePath("/");
   revalidatePath("/blog/[slug]", "page");
   // A specific post's real, resolved URL is also revalidated directly
   // when known (revalidateOnPublish.ts passes ?path=/blog/<slug>) -- belt

@@ -12,19 +12,18 @@ export function StageSection() {
     <section id="stage" className="relative overflow-hidden border-t border-amber-faint bg-stage px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
       <div className="pointer-events-none absolute inset-0" aria-hidden style={{ background: "radial-gradient(ellipse 50% 50% at 80% 30%, rgba(240,184,101,0.10) 0%, transparent 60%)" }} />
       <div className="relative mx-auto max-w-[1500px]">
-        <Reveal><Eyebrow index="01" label="The Stage · Theatre" /></Reveal>
+        <Reveal><Eyebrow index="03" label="Theatre" /></Reveal>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
           <Reveal delay={0.05}>
-            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">The Stage Helped To Shape Asher</h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/85 sm:text-lg">More than 20 years on stage, many of them in Christian theatre productions. Roles that combine emotional depth, storytelling, and meaningful themes — the kind of work that asks something of you, not just the audience.</p>
+            <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">The Stage Helped to Shape Me</h2>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/85 sm:text-lg">I&rsquo;ve been acting for more than 20 years, many of them in Christian theatre productions. I play roles with real feeling, in stories that mean something.</p>
           </Reveal>
           <Reveal delay={0.1}>
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-amber-faint">
               <img src="/asher/stage-cross-2026.jpg" alt="Asher Aw as Jesus on the cross, lit from behind, Easter 2026" className="h-full w-full object-cover" />
               <div className="absolute inset-0" style={{ background: theme === "dark" ? "linear-gradient(180deg, rgba(10,8,7,0.0) 40%, rgba(10,8,7,0.7) 100%)" : "linear-gradient(180deg, rgba(250,246,238,0.0) 40%, rgba(250,246,238,0.7) 100%)" }} />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">/ Jesus · Easter 2026</p>
-                <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">ACT I</span>
+                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">Jesus · Easter 2026</p>
               </div>
             </div>
           </Reveal>
@@ -41,7 +40,7 @@ export function StageSection() {
         </div>
         <div className="mt-16">
           <Reveal>
-            <h3 className="mb-6 font-display text-2xl font-semibold text-ivory sm:text-3xl">Selected Roles</h3>
+            <h3 className="mb-6 font-display text-2xl font-semibold text-ivory sm:text-3xl">Some of My Roles</h3>
           </Reveal>
           <div className="mb-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {STAGE_PHOTOS.map((p, i) => {

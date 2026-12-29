@@ -8,9 +8,9 @@ import { CONTACT_INFO, SOCIALS } from "./data";
 import { track } from "@/lib/analytics";
 
 const OFFERINGS = [
-  { icon: Calendar, title: "1:1 Coaching", body: "Personal branding, storytelling, and on-camera confidence — for founders, creators, and emerging communicators." },
-  { icon: MessageCircle, title: "Workshops & Facilitation", body: "Corporate training in communication, content creation, and AI-assisted workflows. Practical, hands-on, repeatable." },
-  { icon: Mail, title: "Speaking & Hosting", body: "Keynotes, panels, and faith-based events. Theatre-honed presence applied to the work you actually need done." },
+  { icon: Calendar, title: "1:1 Coaching", body: "Help with speaking on camera, telling your story and building your personal brand. For founders, creators and people just starting out." },
+  { icon: MessageCircle, title: "Workshops & Training", body: "Hands-on training for your team in communication, making content and using AI at work." },
+  { icon: Mail, title: "Speaking & Hosting", body: "Talks, panels and faith-based events. I bring what I've learned from 20+ years on stage." },
 ];
 
 export function BookingCTA() {
@@ -19,11 +19,11 @@ export function BookingCTA() {
       <div className="pointer-events-none absolute inset-0" aria-hidden style={{ background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(240,184,101,0.18) 0%, rgba(240,184,101,0.05) 40%, transparent 70%)" }} />
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.06] mix-blend-overlay" aria-hidden />
       <div className="relative mx-auto max-w-[1500px]">
-        <Reveal><Eyebrow index="06" label="Work With Asher" /></Reveal>
+        <Reveal><Eyebrow index="07" label="Work With Me" /></Reveal>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <Reveal>
             <h2 className="font-display text-5xl font-semibold leading-[0.98] tracking-[-0.02em] text-ivory sm:text-6xl lg:text-7xl">Let&rsquo;s Chat</h2>
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">Whether you&rsquo;re preparing for a keynote, building a personal brand, learning to use AI without losing your voice, or putting together a production that has to mean something — drop Asher a message below.</p>
+            <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">Working on a talk, your videos or your personal brand? Want to use AI and still sound like yourself? Putting on a production? Send me a message.</p>
             <div className="mt-8 space-y-3">
               <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noreferrer" onClick={() => track({ action: "whatsapp_click", category: "contact", label: "contact_section" })} className="group flex items-center gap-4 rounded-2xl border border-spotlight/40 bg-spotlight/10 p-4 transition-all hover:border-spotlight hover:bg-spotlight/20">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spotlight/40 bg-spotlight/10 text-spotlight"><MessageCircle size={18} /></div>
@@ -54,7 +54,7 @@ export function BookingCTA() {
               ))}
             </div>
             <div className="mt-8">
-              <p className="font-mono-stage text-[10px] uppercase tracking-[0.22em] text-stone/60">Find Asher on</p>
+              <p className="font-mono-stage text-[10px] uppercase tracking-[0.22em] text-stone/60">Find me on</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {SOCIALS.map((s) => (<a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-amber-faint px-4 py-2 font-mono-stage text-xs uppercase tracking-[0.16em] text-ivory/90 transition-colors hover:border-spotlight/40 hover:text-spotlight">{s.label}</a>))}
               </div>
@@ -63,15 +63,14 @@ export function BookingCTA() {
           <Reveal delay={0.1}>
             <div className="rounded-2xl border border-amber-faint bg-stage/40 p-6 sm:p-8">
               <div className="mb-6">
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.22em] text-spotlight/70">/ send_a_message</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold text-ivory sm:text-3xl">Send Asher a message</h3>
-                <p className="mt-2 text-sm text-stone/70">Fill in the form and Asher will get back to you. For a faster reply, use WhatsApp.</p>
+                <h3 className="font-display text-2xl font-semibold text-ivory sm:text-3xl">Send me a message</h3>
+                <p className="mt-2 text-sm text-stone/70">Fill in the form and I&rsquo;ll get back to you. For a faster reply, use WhatsApp.</p>
               </div>
               <ContactForm />
             </div>
           </Reveal>
         </div>
-        <p className="mt-12 text-center font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">Based in Singapore · Available worldwide (online & in-person)</p>
+        <p className="mt-12 text-center font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">Based in Singapore · Online or in person, anywhere</p>
       </div>
     </section>
   );

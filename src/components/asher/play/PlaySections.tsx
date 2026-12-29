@@ -81,7 +81,7 @@ export function PlaySections() {
       <Section
         id="glance"
         eyebrow="04 · At a Glance"
-        title={<>Years <CyclingWordSlot words={GLANCE_YEARS_WORDS} index={glanceCycle.index} reduceMotion={glanceCycle.reduceMotion} wordClassName="italic text-spotlight-gradient" />.</>}
+        title={<>Years <CyclingWordSlot words={GLANCE_YEARS_WORDS} index={glanceCycle.index} reduceMotion={glanceCycle.reduceMotion} wordClassName="italic text-spotlight-gradient" /></>}
         iconKey="chart"
       >
         <div className="grid grid-cols-2 gap-2">{GLANCE_STATS.map((s) => (<div key={s.label} className="rounded-xl border border-amber-faint bg-stage/40 p-4"><p className="font-display text-4xl font-semibold text-spotlight-gradient">{s.value}</p><p className="mt-1 font-mono-stage text-xs uppercase tracking-[0.18em] text-stone/60">{s.label}</p></div>))}</div>

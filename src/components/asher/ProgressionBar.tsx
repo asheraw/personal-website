@@ -7,12 +7,13 @@ import { WalkingCharacter } from "@/components/asher/WalkingCharacter";
 type Segment = { id: string; label: string; index: string };
 
 const SEGMENTS: Segment[] = [
-  { id: "stage", label: "Stage", index: "01" },
-  { id: "coaching", label: "Coaching", index: "02" },
-  { id: "faith", label: "Faith", index: "03" },
-  { id: "glance", label: "At a Glance", index: "04" },
-  { id: "philosophy", label: "Philosophy", index: "05" },
-  { id: "contact", label: "Contact", index: "06" },
+  { id: "coaching", label: "Coaching", index: "01" },
+  { id: "testimonials", label: "Feedback", index: "02" },
+  { id: "stage", label: "Stage", index: "03" },
+  { id: "faith", label: "Faith", index: "04" },
+  { id: "glance", label: "At a Glance", index: "05" },
+  { id: "philosophy", label: "Beliefs", index: "06" },
+  { id: "contact", label: "Contact", index: "07" },
 ];
 
 export function ProgressionBar() {
@@ -23,7 +24,7 @@ export function ProgressionBar() {
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY;
-      const firstEl = document.getElementById("stage");
+      const firstEl = document.getElementById(SEGMENTS[0].id);
       if (!firstEl) return;
       const firstTop = firstEl.getBoundingClientRect().top;
       const shouldShow = firstTop < window.innerHeight - 80;

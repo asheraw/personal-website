@@ -45,6 +45,11 @@ export const ALL_POSTS_QUERY = `
   *[_type == "post" && !defined(trashedAt) && defined(slug.current)] | order(publishedAt desc) ${POST_SUMMARY_PROJECTION}
 `;
 
+// The newest post, for the link in the homepage hero.
+export const LATEST_POST_QUERY = `
+  *[_type == "post" && !defined(trashedAt) && defined(slug.current)] | order(publishedAt desc) [0] {title, "slug": slug.current}
+`;
+
 // Paginated variant of ALL_POSTS_QUERY -- used only by the /blog listing
 // page (via /api/blog/posts for pages after the first), so the initial
 // page load and every subsequent "Load more" only pull as many full

@@ -48,14 +48,13 @@ export default function SiteError({
       />
       <div className="relative mx-auto max-w-lg text-center">
         <p className="font-mono-stage text-xs uppercase tracking-[0.3em] text-spotlight/70">
-          / act_500 · dropped_cue
+          Error
         </p>
         <h1 className="mt-5 font-display text-5xl font-semibold tracking-[-0.01em] text-ivory sm:text-6xl">
           Something went <span className="italic text-spotlight-gradient">wrong.</span>
         </h1>
         <p className="mt-6 leading-relaxed text-stone/80">
-          This page hit a snag loading — it&rsquo;s been logged. Try again, or head back and pick up somewhere
-          else on the site.
+          This page didn&rsquo;t load. The error has been logged. Try again, or go back to the homepage.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <button
@@ -69,7 +68,7 @@ export default function SiteError({
             href="/"
             className="inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight"
           >
-            Back to the Story
+            Back to Homepage
           </Link>
         </div>
       </div>

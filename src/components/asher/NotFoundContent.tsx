@@ -100,14 +100,14 @@ export function NotFoundContent() {
               />
             </div>
             <p className="mt-8 font-mono-stage text-xs uppercase tracking-[0.3em] text-spotlight/70">
-              / act_404 · missing_scene
+              Page not found
             </p>
             <h1 className="mt-5 font-display text-5xl font-semibold tracking-[-0.01em] text-ivory sm:text-6xl">
               Oops, Something&rsquo;s <span className="italic text-spotlight-gradient">Missing</span>
             </h1>
             <p className="mt-6 leading-relaxed text-stone/80">
-              Whatever you were looking for is somewhere else — maybe a wrong link, it got cut, or it just
-              never made it. Either way, there&rsquo;s other stuff to check out.
+              This page isn&rsquo;t here. The link may be wrong, or the page may have been removed. Try one of
+              these instead.
             </p>
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
               <Link

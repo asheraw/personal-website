@@ -42,7 +42,7 @@ export default function ConnectPage() {
           </div>
           <p className="mt-6 font-mono-stage text-[10px] uppercase tracking-[0.3em] text-spotlight/70">Singapore · Actor · Coach · Storyteller</p>
           <h1 className="sr-only">Connect with Asher Aw</h1>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone/75 sm:text-base">Every way to reach Asher, in one place. Pick whatever&rsquo;s easiest for you.</p>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-stone/75 sm:text-base">Every way to reach me, in one place. Pick whatever&rsquo;s easiest for you.</p>
         </div>
 
         <div className="mt-10 space-y-3">

@@ -17,20 +17,20 @@ export const ROLES: Role[] = [
   {
     role: "Jesus Christ",
     years: "Ongoing since 2015",
-    note: "Portrayed across multiple years for live Easter audiences.",
+    note: "I've played Jesus for live Easter audiences over many years.",
     ongoing: true,
     link: "https://www.youtube.com/watch?v=9JMw49sn2qg",
-    linkLabel: "Watch my 1st performance as Jesus on YouTube",
+    linkLabel: "Watch my first performance as Jesus on YouTube",
   },
   {
-    role: "Lead Dramatic Roles",
+    role: "Lead Roles",
     years: "Since 2005",
-    note: "Performing dramatic roles for live ensemble audiences.",
+    note: "Drama roles in front of live audiences.",
   },
   {
-    role: "Director & Contributor",
+    role: "Director",
     years: "Ongoing since 2014",
-    note: "Directing and contributing to church drama productions.",
+    note: "I direct and help out with church drama productions.",
     ongoing: true,
   },
 ];
@@ -57,7 +57,7 @@ export const GLANCE_STATS: Stat[] = [
   { value: "15+", label: "Years in Marketing" },
   { value: "20+", label: "Years on Stage" },
   { value: "10+", label: "Years as Jesus" },
-  { value: "100+", label: "Workshops Facilitated" },
+  { value: "100+", label: "Workshops Run" },
 ];
 
 export const BRANDS = ["Lexus", "OCBC", "Bayer", "Nas Academy", "*SCAPE Singapore", "Singapore Police Force", "Singapore Heart Foundation"];
@@ -87,12 +87,12 @@ export const COACHING_CREDENTIALS: Credential[] = [
 export const FAITH_VALUES = ["Integrity", "Humility", "Service", "Compassion", "Excellence"];
 
 export const PRINCIPLES = [
-  "Stories connect people more deeply than information alone.",
-  "Great communication is a skill that can be learned.",
-  "Authenticity creates more lasting influence than performance alone.",
-  "Most people are sitting on experience they've forgotten — and it could help someone else.",
-  "Confidence grows through action and repetition.",
-  "Growth means learning, unlearning, and relearning — especially through life's hardest seasons.",
+  "Stories bring people closer than facts alone.",
+  "Anyone can learn to communicate well.",
+  "Being real has a longer effect than putting on a show.",
+  "You probably have experience you've forgotten about. It could help someone else.",
+  "Confidence comes from doing it again and again.",
+  "To grow, you learn, unlearn and learn again, especially in hard times.",
 ];
 
 export const PERSONALITY = [
@@ -107,13 +107,13 @@ export const COACHING_PHILOSOPHY_QUOTE =
 // exactly how the "Not rules. Not a manifesto." wording drifted into only
 // one of the two. One string now, imported by both.
 export const PHILOSOPHY_CLOSING_NOTE =
-  "He enjoys understanding why people think the way they do, and finding better ways to communicate complex ideas simply. These are the beliefs that quietly shape how Asher chooses projects, runs workshops, and answers the question every coach gets asked sooner or later — “What should I say?”";
+  "I like finding out why people think the way they do, and making complicated ideas simple. These beliefs guide the projects I choose, how I run my workshops, and how I answer the question every coach gets asked: “What should I say?”";
 
 // Shared between CoachingSection.tsx and PlaySections.tsx for the same
 // reason -- one line instead of two copies that can quietly say different
 // things.
 export const COACHING_INTRO =
-  "You learn to communicate as yourself, only clearer. Practical, encouraging, and built on one idea: confidence comes from doing the rep, not from hearing the theory.";
+  "You don't need to copy louder people. Learn to say what you mean, clearly, in your own way. You'll practise a lot, because confidence comes from doing it, not from hearing about it.";
 
 export const CONTACT_INFO = {
   email: "hello@asheraw.com",

@@ -1,36 +1,21 @@
 "use client";
 
-import { motion } from "framer-motion";
-import {
-  Mic,
-  PenLine,
-  Sparkles,
-  Camera,
-  MessageSquare,
-  Brain,
-  Bot,
-  Award,
-} from "lucide-react";
+import { Mic, PenLine, Camera } from "lucide-react";
 import { Reveal, Eyebrow } from "./primitives";
 import { useTheme } from "./ThemeProvider";
 import { COACHING_INTRO } from "./data";
 
 const TOPICS = [
-  { icon: Award, title: "Personal Branding", body: "A brand voice that feels like you." },
-  { icon: PenLine, title: "Storytelling", body: "The hook, the turn, the line that lands." },
-  { icon: Sparkles, title: "Content Creation", body: "Practical systems for consistent shipping." },
-  { icon: MessageSquare, title: "Social Media Strategy", body: "Platforms that fit your voice." },
-  { icon: Camera, title: "Confidence on Camera", body: "On-camera presence for introverts." },
-  { icon: Mic, title: "Presentation Skills", body: "Owning the room without performing for it." },
-  { icon: Brain, title: "Authentic Communication", body: "Communicate as yourself, only clearer." },
-  { icon: Bot, title: "AI-Assisted Content", body: "Generative AI as a thinking partner." },
+  { icon: Camera, title: "Confidence on Camera", body: "Know what to say, and stay calm while you say it." },
+  { icon: PenLine, title: "Storytelling", body: "Turn your ideas and experiences into stories people remember." },
+  { icon: Mic, title: "Presentation Skills", body: "Speak to a room without putting on an act." },
 ];
 
 const CREDENTIALS = [
-  { label: "Current Trainer", value: "Nas Academy" },
-  { label: "Multiple Winner", value: "Trainer of the Month" },
-  { label: "Corporate Trainer", value: "Workshops & Facilitation" },
-  { label: "1:1 Coach", value: "Founders & Creators" },
+  { label: "Trainer at", value: "Nas Academy" },
+  { label: "Won multiple times", value: "Trainer of the Month" },
+  { label: "For companies", value: "Workshops and training" },
+  { label: "One-to-one", value: "Founders and creators" },
 ];
 
 export function CoachingSection() {
@@ -51,7 +36,7 @@ export function CoachingSection() {
 
       <div className="relative mx-auto max-w-[1500px]">
         <Reveal>
-          <Eyebrow index="02" label="The Studio · Coaching" />
+          <Eyebrow index="01" label="Coaching" />
         </Reveal>
 
         {/* Chapter head + visual */}
@@ -75,11 +60,8 @@ export function CoachingSection() {
               />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
                 <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
-                  / scene_03 · the studio
+                  Speaking at an event, 2024
                 </p>
-                <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">
-                  ACT II
-                </span>
               </div>
             </div>
 
@@ -99,7 +81,7 @@ export function CoachingSection() {
           {/* Text */}
           <Reveal delay={0.1} className="order-1 lg:order-2">
             <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
-              Helping People Communicate Confidently &amp; Authentically
+              I Help You Speak With Confidence, as Yourself
             </h2>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-stone/85 sm:text-lg">
               {COACHING_INTRO}
@@ -108,7 +90,7 @@ export function CoachingSection() {
         </div>
 
         {/* Topics grid */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 grid gap-4 lg:grid-cols-3">
           {TOPICS.map((topic, i) => (
             <Reveal key={topic.title} delay={(i % 4) * 0.05}>
               <div className="group relative h-full overflow-hidden rounded-2xl border border-amber-faint bg-stage/40 p-6 transition-all hover:-translate-y-1 hover:border-spotlight/40 hover:bg-spotlight/[0.03]">
@@ -131,21 +113,13 @@ export function CoachingSection() {
           ))}
         </div>
 
-        {/* Coaching philosophy block */}
         <Reveal delay={0.05}>
-          <div className="mt-16 relative overflow-hidden rounded-2xl border border-amber-faint bg-stage/40 p-8 sm:p-12">
-            <p className="font-mono-stage text-xs uppercase tracking-[0.25em] text-spotlight/80">
-              Philosophy
-            </p>
-            <blockquote className="mt-5 max-w-4xl font-display text-2xl font-medium leading-snug text-ivory sm:text-3xl lg:text-4xl">
-              &ldquo;Communicate in a way that feels natural. Don&rsquo;t try to
-              imitate louder personalities — find the version of you that the
-              room actually wants to hear.&rdquo;
-            </blockquote>
-            <p className="mt-6 font-mono-stage text-[10px] uppercase tracking-[0.22em] text-spotlight/70">
-              — Asher Aw
-            </p>
-          </div>
+          <a
+            href="/services"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight"
+          >
+            See everything I can help with
+          </a>
         </Reveal>
       </div>
     </section>

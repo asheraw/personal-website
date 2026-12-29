@@ -19,7 +19,7 @@ const SITE_URL = "https://asheraw.com";
 // Fallbacks only -- used if Site Settings (Studio) has no value set yet,
 // e.g. a fresh dataset. The real, editable source is the Sanity singleton.
 const FALLBACK_TITLE = "Asher Aw — Actor. Coach. Storyteller.";
-const FALLBACK_DESCRIPTION = "Asher Aw is a Singapore-based theatre actor, communications coach, and storyteller. 15+ years in marketing. 20+ years on stage. Helping people communicate ideas that connect, inspire, and move others.";
+const FALLBACK_DESCRIPTION = "Asher Aw is a theatre actor, communications coach and storyteller in Singapore, with 20+ years on stage and 15+ years in marketing.";
 const FALLBACK_OG_IMAGE = `${SITE_URL}/asher/hero-stage.png`;
 
 // Homepage and other (site) pages are otherwise statically generated --

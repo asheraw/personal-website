@@ -29,28 +29,24 @@ export function FaithSection() {
 
       <div className="relative mx-auto max-w-[1500px]">
         <Reveal>
-          <Eyebrow index="03" label="The Heart · Faith" />
+          <Eyebrow index="04" label="Faith" />
         </Reveal>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-12">
           {/* Quote block */}
           <Reveal>
             <div>
-              <p className="font-mono-stage text-xs uppercase tracking-[0.3em] text-spotlight/80">
-                Faith in the work
-              </p>
               <h2 className="mt-4 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
-                Values that influence{" "}
+                My faith shapes{" "}
                 <span className="italic text-spotlight-gradient">
-                  how he performs, teaches, and serves.
+                  how I act, teach and serve.
                 </span>
               </h2>
 
               <p className="mt-6 max-w-lg text-base leading-relaxed text-stone/85">
-                Rather than separating faith from work, Asher sees integrity,
-                humility, service, compassion, and excellence as principles
-                that shape everything — on stage, in workshops, and in the
-                in-between moments where most of life actually happens.
+                I don&rsquo;t keep my faith in one box and my work in another.
+                The same values guide me on stage, in workshops and in everyday
+                life.
               </p>
             </div>
           </Reveal>
@@ -76,18 +72,15 @@ export function FaithSection() {
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
                   <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
-                    / scene_04 · Easter 2026
+                    Jesus · Easter 2026
                   </p>
-                  <span className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/60">
-                    ACT III
-                  </span>
                 </div>
               </div>
 
               {/* Values list — compact */}
               <div className="rounded-2xl border border-amber-faint bg-stage/40 p-5">
                 <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
-                  Values in practice
+                  Values I try to live by
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {VALUES.map((v, i) => (
