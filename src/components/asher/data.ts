@@ -37,10 +37,10 @@ export const ROLES: Role[] = [
 
 export type StagePhoto = { src: string; alt: string; role: string; production: string; href?: string };
 
-// Newest first. href: a blog post when there is one, otherwise the recording.
+// Jesus first (ongoing role), then newest first. href: a blog post when there is one, otherwise the recording.
 export const STAGE_PHOTOS: StagePhoto[] = [
+  { src: "/asher/role-jesus.jpg", alt: "Asher Aw as Jesus in a white hooded robe with gold trim, looking up", role: "Jesus", production: "Easter, 2015 to today", href: "#jesus" },
   { src: "/asher/role-chancellor.jpg", alt: "Asher Aw as Right Chancellor Huo Zheng, arm raised, in a green silk robe", role: "Huo Zheng", production: "The Light of the Star, Christmas 2026", href: "https://www.youtube.com/watch?v=rUPF9YqYFz4" },
-  { src: "/asher/role-jesus.jpg", alt: "Asher Aw as Jesus, smiling, in a white robe", role: "Jesus", production: "Easter, 2015 to today", href: "#jesus" },
   { src: "/asher/role-joseph.jpg", alt: "Asher Aw as Joseph in a blue striped robe", role: "Joseph", production: "The Boy Who Cried Wolf, Christmas 2024", href: "/blog/christmas-2024-the-boy-who-cried-wolf" },
   { src: "/asher/role-dylan.jpg", alt: "Asher Aw as Dylan Cheng in knight's armour", role: "Dylan Cheng", production: "The Quest, Christmas 2015", href: "/blog/christmas-2015-the-quest-a-christmas-adventure" },
   { src: "/asher/role-watchmaker.jpg", alt: "Asher Aw as the Watchmaker, with grey hair and round glasses, pointing up beside an alarm clock", role: "The Watchmaker", production: "Christmas 2014", href: "/blog/christmas-2014-12-lines-of-the-watchmaker" },
