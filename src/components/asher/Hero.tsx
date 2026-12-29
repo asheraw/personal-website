@@ -27,8 +27,7 @@ export function Hero({ latestPost }: { latestPost: { title: string; slug: string
               <span className="italic font-medium text-spotlight-gradient">acts.</span>
             </h1>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">
-              I&rsquo;m a theatre actor, communications coach and storyteller in Singapore. I&rsquo;ve spent 20+ years on stage and 15+ years in marketing. I believe{" "}
-              <span className="text-spotlight font-medium">everyone has a story worth telling</span>, and you don&rsquo;t have to be loud to tell it.
+              <span className="text-spotlight font-medium">Not sure what to say on camera?</span> I help you find the words and say them like yourself. I&rsquo;m a theatre actor and communications coach in Singapore, with 20+ years on stage and 15+ years in marketing.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="https://wa.me/6591881944" target="_blank" rel="noreferrer" onClick={() => track({ action: "whatsapp_click", category: "contact", label: "hero" })} className="group inline-flex items-center gap-2 rounded-full bg-spotlight px-5 py-3 sm:px-6 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stage transition-transform hover:scale-[1.03]">WhatsApp Me</a>
