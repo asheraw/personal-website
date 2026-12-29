@@ -1,3 +1,4 @@
+import { ExternalIcon } from "@/components/asher/ExternalIcon";
 import type { Metadata } from "next";
 import { getDefaultSocialImage } from "@/lib/defaultSocialImage";
 import Link from "next/link";
@@ -270,8 +271,7 @@ export default function PrivacyPage() {
                 count which pages those ads bring people to. Only loads if you accept the cookie banner. Meta&rsquo;s
                 own use of this data is covered by{" "}
                 <a href="https://www.facebook.com/privacy/policy/" className="underline" target="_blank" rel="noopener noreferrer">
-                  Meta&rsquo;s privacy policy
-                </a>
+                  Meta&rsquo;s privacy policy<ExternalIcon /></a>
                 .
               </li>
             </ul>

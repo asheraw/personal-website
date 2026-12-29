@@ -3,6 +3,7 @@
 // the page's "Original screenshots" fields in Studio, so it can be added to or
 // reordered there. The quotes themselves are Quote Grid blocks in the page body.
 
+import { ExternalIcon } from "@/components/asher/ExternalIcon";
 const LINKEDIN_URL = "https://www.linkedin.com/in/itsAsherAw/details/recommendations/";
 
 export function Testimonials({ note, sheets }: { note?: string; sheets: { _key: string; alt?: string; url?: string }[] }) {
@@ -26,6 +27,7 @@ export function Testimonials({ note, sheets }: { note?: string; sheets: { _key: 
       <p className="mt-4 text-sm">
         <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-ivory/70 underline underline-offset-4 hover:text-ivory">
           Read every recommendation on LinkedIn
+          <ExternalIcon />
         </a>
       </p>
     </section>
