@@ -19,24 +19,24 @@ export function BookingCTA() {
       <div className="pointer-events-none absolute inset-0" aria-hidden style={{ background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(240,184,101,0.18) 0%, rgba(240,184,101,0.05) 40%, transparent 70%)" }} />
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.06] mix-blend-overlay" aria-hidden />
       <div className="relative mx-auto max-w-[1500px]">
-        <Reveal><Eyebrow index="07" label="Work With Me" /></Reveal>
+        <Reveal><Eyebrow index="06" label="Work With Me" /></Reveal>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <Reveal>
-            <h2 className="font-display text-5xl font-semibold leading-[0.98] tracking-[-0.02em] text-ivory sm:text-6xl lg:text-7xl">Let&rsquo;s Chat</h2>
+            <h2 className="font-display text-5xl font-semibold leading-[0.98] tracking-[-0.02em] text-ivory sm:text-6xl lg:text-7xl text-balance">Let&rsquo;s Chat</h2>
             <p className="mt-8 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg">Working on a talk, your videos or your personal brand? Want to use AI and still sound like yourself? Putting on a production? Send me a message.</p>
             <div className="mt-8 space-y-3">
               <a href={CONTACT_INFO.whatsappUrl} target="_blank" rel="noreferrer" onClick={() => track({ action: "whatsapp_click", category: "contact", label: "contact_section" })} className="group flex items-center gap-4 rounded-2xl border border-spotlight/40 bg-spotlight/10 p-4 transition-all hover:border-spotlight hover:bg-spotlight/20">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spotlight/40 bg-spotlight/10 text-spotlight"><MessageCircle size={18} /></div>
                 <div className="flex-1">
-                  <p className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-spotlight/80">WhatsApp · Fastest Reply</p>
+                  <p className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-spotlight">WhatsApp · Fastest Reply</p>
                   <p className="text-base font-medium text-ivory transition-colors group-hover:text-spotlight">{CONTACT_INFO.whatsapp}</p>
                 </div>
-                <ExternalLink size={16} className="text-stone/40 group-hover:text-spotlight" />
+                <ExternalLink size={16} className="text-stone group-hover:text-spotlight" />
               </a>
               <a href={`mailto:${CONTACT_INFO.email}`} className="group flex items-center gap-4 rounded-2xl border border-amber-faint bg-stage/40 p-4 transition-all hover:border-spotlight/40 hover:bg-spotlight/[0.03]">
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spotlight/30 bg-spotlight/5 text-spotlight"><Mail size={18} /></div>
                 <div className="flex-1">
-                  <p className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/60">Email</p>
+                  <p className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Email</p>
                   <p className="text-base font-medium text-ivory transition-colors group-hover:text-spotlight">{CONTACT_INFO.email}</p>
                 </div>
               </a>
@@ -47,16 +47,16 @@ export function BookingCTA() {
                   <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-spotlight/30 bg-spotlight/5 text-spotlight"><o.icon size={20} /></div>
                   <div className="flex-1">
                     <h3 className="font-display text-lg font-semibold text-ivory transition-colors group-hover:text-spotlight">{o.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone/75">{o.body}</p>
+                    <p className="mt-2 text-base leading-relaxed text-stone">{o.body}</p>
                   </div>
-                  <ChevronRight size={16} className="mt-1 text-stone/40 transition-all group-hover:translate-x-1 group-hover:text-spotlight" />
+                  <ChevronRight size={16} className="mt-1 text-stone transition-all group-hover:translate-x-1 group-hover:text-spotlight" />
                 </motion.a>
               ))}
             </div>
             <div className="mt-8">
-              <p className="font-mono-stage text-[10px] uppercase tracking-[0.22em] text-stone/60">Find me on</p>
+              <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-stone">Find me on</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {SOCIALS.map((s) => (<a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-amber-faint px-4 py-2 font-mono-stage text-xs uppercase tracking-[0.16em] text-ivory/90 transition-colors hover:border-spotlight/40 hover:text-spotlight">{s.label}</a>))}
+                {SOCIALS.map((s) => (<a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="rounded-full border border-amber-faint px-4 py-2 font-mono-stage text-[13px] uppercase tracking-[0.12em] text-ivory/90 transition-colors hover:border-spotlight/40 hover:text-spotlight">{s.label}</a>))}
               </div>
             </div>
           </Reveal>
@@ -64,13 +64,13 @@ export function BookingCTA() {
             <div className="rounded-2xl border border-amber-faint bg-stage/40 p-6 sm:p-8">
               <div className="mb-6">
                 <h3 className="font-display text-2xl font-semibold text-ivory sm:text-3xl">Send me a message</h3>
-                <p className="mt-2 text-sm text-stone/70">Fill in the form and I&rsquo;ll get back to you. For a faster reply, use WhatsApp.</p>
+                <p className="mt-2 text-base text-stone">Fill in the form and I&rsquo;ll get back to you. For a faster reply, use WhatsApp.</p>
               </div>
               <ContactForm />
             </div>
           </Reveal>
         </div>
-        <p className="mt-12 text-center font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50">Based in Singapore · Online or in person, anywhere</p>
+        <p className="mt-12 text-center font-mono-stage text-[13px] uppercase tracking-[0.12em] text-stone">Based in Singapore · Online or in person, anywhere</p>
       </div>
     </section>
   );

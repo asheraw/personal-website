@@ -23,10 +23,10 @@ function withHighlights(text: string, highlights: string[], markClass: string): 
 export function FeedbackCard({ text, highlights = [], label, name }: { text: string; highlights?: string[]; label?: string; name?: string }) {
   return (
     <figure className="mb-5 break-inside-avoid rounded-lg border border-black/10 bg-[#fbf8f1] p-5 text-left text-[#2a2520] shadow-sm">
-      <figcaption className="mb-3 text-[11px] font-medium uppercase tracking-wider text-[#8a8174]">
+      <figcaption className="mb-3 text-[13px] font-medium uppercase tracking-wider text-[#8a8174]">
         {name ? (label ? `${name} · ${label}` : name) : label || "Anonymous · post-class feedback form"}
       </figcaption>
-      <blockquote className="text-[15px] leading-7">
+      <blockquote className="text-base leading-7">
         {withHighlights(
           text,
           highlights,
@@ -56,10 +56,10 @@ export function LinkedInCard({
         {photo}
         <span className="min-w-0">
           <span className="block font-semibold text-white">{name}</span>
-          {headline && <span className="block text-xs leading-5 text-white/70">{headline}</span>}
+          {headline && <span className="block text-sm leading-5 text-white/75">{headline}</span>}
         </span>
       </figcaption>
-      <blockquote className="mt-4 space-y-3 text-sm leading-6">
+      <blockquote className="mt-4 space-y-3 text-base leading-7">
         {text.split(/\n\s*\n/).map((p, i) => (
           <p key={i}>{withHighlights(p, highlights, "bg-transparent font-medium text-[#f5dd4b]")}</p>
         ))}

@@ -11,7 +11,7 @@ type StoryNav = { title: string; links: { label: string; href: string }[] };
 const STORY_NAV: StoryNav[] = [
   { title: "Stage", links: [{ label: "Theatre", href: "/#stage" }, { label: "My Roles", href: "/#stage" }, { label: "Directing", href: "/#stage" }] },
   { title: "Work with me", links: [{ label: "Coaching", href: "/services#coaching-in-person-or-online" }, { label: "Websites & Marketing", href: "/services#websites-marketing-and-social-media" }, { label: "Speaking & Training", href: "/services#speaking-and-corporate-training" }, { label: "Acting", href: "/services#acting-on-stage" }, { label: "On Camera", href: "/services#acting-on-camera" }, { label: "Consultation", href: "/services#consultation-and-strategising" }, { label: "All Services", href: "/services" }] },
-  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "What I Believe", href: "/#philosophy" }, { label: "Faith", href: "/#faith" }] },
+  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "Faith", href: "/#faith" }] },
   { title: "Connect", links: [{ label: "WhatsApp", href: CONTACT_INFO.whatsappUrl }, { label: "Email", href: `mailto:${CONTACT_INFO.email}` }, { label: "Book a Session", href: "/#contact" }] },
 ];
 
@@ -42,9 +42,9 @@ export function SiteFooter() {
       <div className="relative mx-auto max-w-[1500px]">
         <div className="flex flex-col gap-6 border-b border-amber-faint pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-mono-stage text-[10px] uppercase tracking-[0.3em] text-spotlight/70">Singapore · 1984</p>
-            <h3 className="mt-3 font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl">Asher <span className="text-spotlight">Aw</span></h3>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-stone/75">Actor. Coach. Storyteller. I help people share their ideas clearly.</p>
+            <p className="font-mono-stage text-[13px] uppercase tracking-[0.3em] text-spotlight">Singapore · 1984</p>
+            <h3 className="mt-3 font-display text-4xl font-semibold tracking-[-0.01em] text-ivory sm:text-5xl text-balance">Asher <span className="text-spotlight">Aw</span></h3>
+            <p className="mt-3 max-w-md text-base leading-relaxed text-stone">Actor. Coach. Storyteller. I help people share their ideas clearly.</p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             {SOCIALS.map((s) => (
@@ -56,7 +56,7 @@ export function SiteFooter() {
                 aria-label={s.label}
                 title={s.label}
                 onClick={s.label === "WhatsApp" ? () => track({ action: "whatsapp_click", category: "contact", label: "footer_social" }) : undefined}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-faint text-stone/80 transition-all hover:border-spotlight/50 hover:bg-spotlight/5 hover:text-spotlight"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-faint text-stone transition-all hover:border-spotlight/50 hover:bg-spotlight/5 hover:text-spotlight"
               >
                 <s.icon size={18} />
               </a>
@@ -67,7 +67,7 @@ export function SiteFooter() {
           <div className="grid grid-cols-2 gap-8 py-12 sm:grid-cols-4">
             {navGroups.map((group) => (
               <div key={group.title}>
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/70">{group.title}</p>
+                <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-spotlight">{group.title}</p>
                 <ul className="mt-4 space-y-3">
                   {group.links.map((l) => (
                     <li key={l.label}>
@@ -76,7 +76,7 @@ export function SiteFooter() {
                         target={l.href.startsWith("http") ? "_blank" : undefined}
                         rel={l.href.startsWith("http") ? "noreferrer" : undefined}
                         onClick={l.label === "WhatsApp" ? () => track({ action: "whatsapp_click", category: "contact", label: "footer_nav" }) : undefined}
-                        className="group inline-flex items-center text-sm text-stone/80 transition-colors hover:text-ivory"
+                        className="group inline-flex items-center text-base text-stone transition-colors hover:text-ivory"
                       >
                         <span className="mr-0 w-0 overflow-hidden text-spotlight transition-all group-hover:mr-2 group-hover:w-3">→</span>
                         {l.label}
@@ -88,7 +88,7 @@ export function SiteFooter() {
             ))}
           </div>
         )}
-        <div className="flex flex-col gap-4 border-t border-amber-faint pt-8 font-mono-stage text-[10px] uppercase tracking-[0.25em] text-stone/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 border-t border-amber-faint pt-8 font-mono-stage text-[13px] uppercase tracking-[0.12em] text-stone sm:flex-row sm:items-center sm:justify-between">
           <p>
             © 2009 - {new Date().getFullYear()} Asher Aw · All rights reserved ·{" "}
             <Link href="/privacy" className="transition-colors hover:text-spotlight">

@@ -96,21 +96,21 @@ export function SiteHeader() {
           <div className="flex items-center gap-4">
             <a href="/#top" className="group flex items-center gap-3">
               <span className="font-display text-xl font-semibold tracking-tight text-ivory" style={{ letterSpacing: "-0.01em" }}>Asher <span className="text-spotlight">Aw</span></span>
-              <span className="hidden font-mono-stage text-[10px] uppercase tracking-[0.3em] text-stone/70 sm:inline-block">Actor · Coach · Storyteller</span>
+              <span className="hidden font-mono-stage text-xs uppercase tracking-[0.3em] text-stone/70 sm:inline-block">Actor · Coach · Storyteller</span>
             </a>
             {SHOW_MODE_TOGGLE && setMode && (
               <div className="hidden sm:flex items-center rounded-full border border-amber-faint bg-stage/40 p-0.5">
-                <button type="button" onClick={() => setMode("story")} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-stage text-[10px] uppercase tracking-[0.18em] transition-all", mode === "story" ? "bg-spotlight text-stage" : "text-stone/70 hover:text-ivory")} aria-pressed={mode === "story"}>
+                <button type="button" onClick={() => setMode("story")} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-stage text-xs uppercase tracking-[0.1em] transition-all", mode === "story" ? "bg-spotlight text-stage" : "text-stone/70 hover:text-ivory")} aria-pressed={mode === "story"}>
                   <BookOpen size={11} /> Story
                 </button>
-                <button type="button" onClick={() => setMode("play")} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-stage text-[10px] uppercase tracking-[0.18em] transition-all", mode === "play" ? "bg-spotlight text-stage" : "text-stone/70 hover:text-ivory")} aria-pressed={mode === "play"}>
+                <button type="button" onClick={() => setMode("play")} className={cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono-stage text-xs uppercase tracking-[0.1em] transition-all", mode === "play" ? "bg-spotlight text-stage" : "text-stone/70 hover:text-ivory")} aria-pressed={mode === "play"}>
                   <svg width="9" height="9" viewBox="0 0 9 9" fill="currentColor"><path d="M1 0.5L8 4.5L1 8.5V0.5Z"/></svg> Play
                 </button>
               </div>
             )}
           </div>
           <div className="flex items-center gap-3">
-            <a href="/blog" onClick={() => track({ action: "nav_click", category: "navigation", label: "blog" })} className="font-mono-stage text-[10px] uppercase tracking-[0.18em] text-stone/70 transition-colors hover:text-spotlight">
+            <a href="/blog" onClick={() => track({ action: "nav_click", category: "navigation", label: "blog" })} className="font-mono-stage text-xs uppercase tracking-[0.1em] text-stone/70 transition-colors hover:text-spotlight">
               Blog
             </a>
             <div className="relative">
@@ -169,7 +169,7 @@ export function SiteHeader() {
                     <button
                       type="button"
                       onClick={handleToggleClick}
-                      className="mt-1 whitespace-nowrap rounded-full border border-spotlight bg-stage px-3 py-1.5 font-mono-stage text-[10px] font-semibold uppercase tracking-[0.18em] text-spotlight shadow-lg shadow-spotlight/20 pointer-events-auto"
+                      className="mt-1 whitespace-nowrap rounded-full border border-spotlight bg-stage px-3 py-1.5 font-mono-stage text-xs font-semibold uppercase tracking-[0.1em] text-spotlight shadow-lg shadow-spotlight/20 pointer-events-auto"
                     >
                       Try {theme === "dark" ? "light" : "dark"} mode
                     </button>
@@ -177,7 +177,7 @@ export function SiteHeader() {
                 )}
               </AnimatePresence>
             </div>
-            <a href="https://wa.me/6591881944" target="_blank" rel="noreferrer" onClick={() => track({ action: "whatsapp_click", category: "contact", label: `header_${context}` })} className="group inline-flex items-center gap-2 rounded-full bg-spotlight px-5 py-2 font-mono-stage text-xs uppercase tracking-[0.18em] text-stage transition-all hover:scale-[1.03]">WhatsApp</a>
+            <a href="https://wa.me/6591881944" target="_blank" rel="noreferrer" onClick={() => track({ action: "whatsapp_click", category: "contact", label: `header_${context}` })} className="group inline-flex items-center gap-2 rounded-full bg-spotlight px-5 py-2 font-mono-stage text-xs uppercase tracking-[0.1em] text-stage transition-all hover:scale-[1.03]">WhatsApp</a>
           </div>
         </div>
       </div>

@@ -137,8 +137,8 @@ export function ContactForm() {
       <div className="flex flex-col items-center justify-center rounded-2xl border border-spotlight/40 bg-spotlight/5 p-8 text-center">
         <CheckCircle2 className="mb-3 h-12 w-12 text-spotlight" />
         <h3 className="font-display text-xl font-semibold text-ivory">Message sent!</h3>
-        <p className="mt-2 max-w-sm text-sm text-stone/80">Thanks for reaching out. I&rsquo;ll get back to you as soon as I can, usually within 1 to 2 days.</p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-5 font-mono-stage text-[10px] uppercase tracking-[0.2em] text-spotlight hover:underline">Send another message</button>
+        <p className="mt-2 max-w-sm text-base text-stone">Thanks for reaching out. I&rsquo;ll get back to you as soon as I can, usually within 1 to 2 days.</p>
+        <button type="button" onClick={() => setStatus("idle")} className="mt-5 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-spotlight hover:underline">Send another message</button>
       </div>
     );
   }
@@ -149,16 +149,16 @@ export function ContactForm() {
       <div className="flex flex-col items-center justify-center rounded-2xl border border-destructive/40 bg-destructive/5 p-8 text-center">
         <AlertCircle className="mb-3 h-12 w-12 text-destructive" />
         <h3 className="font-display text-xl font-semibold text-ivory">Message failed to send</h3>
-        <p className="mt-2 max-w-sm text-sm text-stone/80">{errorMsg}</p>
+        <p className="mt-2 max-w-sm text-base text-stone">{errorMsg}</p>
         <a
           href={mailtoHref}
           onClick={() => track({ action: "contact_mailto_fallback", category: "contact", label: "clicked" })}
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-spotlight px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-stage transition-transform hover:scale-[1.01]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-spotlight px-6 py-3 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stage transition-transform hover:scale-[1.01]"
         >
           <Mail size={14} />
           Open in your email app
         </a>
-        <p className="mt-3 max-w-sm text-xs text-stone/50">This opens your email app with your message already filled in. Just hit send.</p>
+        <p className="mt-3 max-w-sm text-base text-stone">This opens your email app with your message already filled in. Just hit send.</p>
         <button
           type="button"
           onClick={() => {
@@ -170,7 +170,7 @@ export function ContactForm() {
             setCaptcha({ a: Math.floor(Math.random() * 8) + 2, b: Math.floor(Math.random() * 8) + 2 });
             setCaptchaAnswer("");
           }}
-          className="mt-4 font-mono-stage text-[10px] uppercase tracking-[0.2em] text-spotlight hover:underline"
+          className="mt-4 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-spotlight hover:underline"
         >
           Try the form again
         </button>
@@ -185,20 +185,20 @@ export function ContactForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
-          <Label htmlFor="name" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Your Name <span className="text-spotlight">*</span></Label>
+          <Label htmlFor="name" className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Your Name <span className="text-spotlight">*</span></Label>
           <Input id="name" name="name" required defaultValue={lastSubmission?.name} placeholder="Jane Doe" className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40" />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="email" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Reply Email <span className="text-spotlight">*</span></Label>
+          <Label htmlFor="email" className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Reply Email <span className="text-spotlight">*</span></Label>
           <Input id="email" name="email" type="email" required defaultValue={lastSubmission?.email} placeholder="jane@example.com" className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40" />
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="subject" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Subject <span className="text-spotlight">*</span></Label>
+        <Label htmlFor="subject" className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Subject <span className="text-spotlight">*</span></Label>
         <Input id="subject" name="subject" required defaultValue={lastSubmission?.subject} placeholder="What's this about?" className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40" />
       </div>
       <div className="space-y-2">
-        <Label className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Contact Number (with country code)</Label>
+        <Label className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Contact Number (with country code)</Label>
         <div className="grid gap-2 sm:grid-cols-[200px_1fr]">
           <Select value={countryCode} onValueChange={setCountryCode}>
             <SelectTrigger className="border-amber-faint bg-stage/40 text-ivory w-full overflow-hidden"><SelectValue placeholder="+65" /></SelectTrigger>
@@ -208,28 +208,28 @@ export function ContactForm() {
           </Select>
           <Input name="phone" type="tel" inputMode="numeric" pattern="[0-9]*" defaultValue={lastSubmission?.phone} onInput={(e) => {e.currentTarget.value = e.currentTarget.value.replace(/\D/g, "");}} placeholder="Your mobile number" className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40" />
         </div>
-        <p className="text-xs text-stone/50">If your country code isn&rsquo;t listed, select &ldquo;Other&rdquo; and include it in your message.</p>
+        <p className="text-base text-stone">If your country code isn&rsquo;t listed, select &ldquo;Other&rdquo; and include it in your message.</p>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="message" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Message <span className="text-spotlight">*</span></Label>
+        <Label htmlFor="message" className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Message <span className="text-spotlight">*</span></Label>
         <Textarea id="message" name="message" required rows={5} defaultValue={lastSubmission?.message} placeholder="Tell me what you&rsquo;re working on and what you need help with..." className="border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40 resize-none" />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="captcha" className="font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/70">Quick check (helps stop spam) <span className="text-spotlight">*</span></Label>
+        <Label htmlFor="captcha" className="font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Quick check (helps stop spam) <span className="text-spotlight">*</span></Label>
         <div className="flex items-center gap-3">
           <span className="font-mono-stage text-sm text-ivory">{captcha.a} + {captcha.b} =</span>
           <Input id="captcha" value={captchaAnswer} onChange={(e) => setCaptchaAnswer(e.target.value)} required inputMode="numeric" placeholder="?" className="w-20 border-amber-faint bg-stage/40 text-ivory placeholder:text-stone/40 text-center" />
         </div>
       </div>
       {status === "error" && !lastSubmission && (
-        <div className="flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
+        <div className="flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 p-3 text-base text-destructive">
           <AlertCircle size={16} />{errorMsg}
         </div>
       )}
-      <Button type="submit" disabled={status === "submitting"} className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-spotlight px-6 py-4 font-mono-stage text-xs uppercase tracking-[0.2em] text-stage transition-transform hover:scale-[1.01] disabled:opacity-60">
+      <Button type="submit" disabled={status === "submitting"} className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-spotlight px-6 py-4 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stage transition-transform hover:scale-[1.01] disabled:opacity-60">
         {status === "submitting" ? (<><Loader2 size={14} className="animate-spin" />Sending...</>) : (<>Send Message<Send size={14} className="transition-transform group-hover:translate-x-1" /></>)}
       </Button>
-      <p className="text-center font-mono-stage text-[10px] uppercase tracking-[0.2em] text-stone/50">Protected against bots · Your details are never shared</p>
+      <p className="text-center font-mono-stage text-[13px] uppercase tracking-[0.2em] text-stone">Protected against bots · Your details are never shared</p>
     </form>
   );
 }

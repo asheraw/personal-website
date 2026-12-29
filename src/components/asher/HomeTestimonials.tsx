@@ -42,7 +42,7 @@ export function HomeTestimonials() {
       <div className="relative mx-auto max-w-[1500px]">
         <Reveal>
           <Eyebrow index="02" label="Feedback" />
-          <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">What People I&rsquo;ve Trained Say</h2>
+          <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl text-balance">What People I&rsquo;ve Trained Say</h2>
         </Reveal>
         <div className="mt-12 grid items-start gap-5 lg:grid-cols-3">
           {PEOPLE.map((p, i) => (
@@ -64,7 +64,7 @@ export function HomeTestimonials() {
             </Reveal>
           ))}
         </div>
-        <a href="/services" className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight">Read more feedback</a>
+        <a href="/services" className="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight">Read more feedback</a>
       </div>
     </section>
   );

@@ -2,12 +2,10 @@
 
 import { motion } from "framer-motion";
 import { Reveal, Eyebrow } from "./primitives";
-import { useTheme } from "./ThemeProvider";
 
 const VALUES = ["Integrity", "Humility", "Service", "Compassion", "Excellence"];
 
 export function FaithSection() {
-  const { theme } = useTheme();
   return (
     <section
       id="faith"
@@ -43,7 +41,7 @@ export function FaithSection() {
                 </span>
               </h2>
 
-              <p className="mt-6 max-w-lg text-base leading-relaxed text-stone/85">
+              <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground/85 sm:text-lg">
                 I don&rsquo;t keep my faith in one box and my work in another.
                 The same values guide me on stage, in workshops and in everyday
                 life.
@@ -65,13 +63,11 @@ export function FaithSection() {
                   className="absolute inset-0"
                   style={{
                     background:
-                      theme === "dark"
-                        ? "linear-gradient(180deg, rgba(10,8,7,0.0) 50%, rgba(10,8,7,0.75) 100%)"
-                        : "linear-gradient(180deg, rgba(250,246,238,0.0) 50%, rgba(250,246,238,0.75) 100%)",
+                      "linear-gradient(180deg, rgba(10,8,7,0.0) 50%, rgba(10,8,7,0.75) 100%)",
                   }}
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                  <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
+                  <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-[#f0b865]">
                     Jesus · Easter 2026
                   </p>
                 </div>
@@ -79,7 +75,7 @@ export function FaithSection() {
 
               {/* Values list — compact */}
               <div className="rounded-2xl border border-amber-faint bg-stage/40 p-5">
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
+                <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-spotlight">
                   Values I try to live by
                 </p>
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -90,7 +86,7 @@ export function FaithSection() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.07, duration: 0.4 }}
-                      className="rounded-full border border-amber-faint/60 px-3 py-1.5 font-mono-stage text-[10px] uppercase tracking-[0.18em] text-ivory/90"
+                      className="rounded-full border border-amber-faint/60 px-3 py-1.5 font-mono-stage text-[13px] uppercase tracking-[0.12em] text-ivory/90"
                     >
                       {v}
                     </motion.span>

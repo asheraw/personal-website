@@ -12,8 +12,7 @@ const SEGMENTS: Segment[] = [
   { id: "stage", label: "Stage", index: "03" },
   { id: "faith", label: "Faith", index: "04" },
   { id: "glance", label: "At a Glance", index: "05" },
-  { id: "philosophy", label: "Beliefs", index: "06" },
-  { id: "contact", label: "Contact", index: "07" },
+  { id: "contact", label: "Contact", index: "06" },
 ];
 
 export function ProgressionBar() {
@@ -96,8 +95,8 @@ export function ProgressionBar() {
                       } group-hover:scale-125`}
                     />
                     <span
-                      className={`mt-2 hidden font-mono-stage text-[9px] uppercase tracking-[0.18em] transition-colors sm:block ${
-                        i === activeIndex ? "text-spotlight" : i < activeIndex ? "text-ivory/70" : "text-stone/50"
+                      className={`mt-2 hidden font-mono-stage text-xs uppercase tracking-[0.1em] transition-colors md:block ${
+                        i === activeIndex ? "text-spotlight" : i < activeIndex ? "text-ivory/70" : "text-stone"
                       }`}
                     >
                       <span className="mr-1 opacity-60">{seg.index}</span>

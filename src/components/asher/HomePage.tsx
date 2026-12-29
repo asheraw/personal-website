@@ -8,7 +8,6 @@ import { CoachingSection } from "@/components/asher/CoachingSection";
 import { HomeTestimonials } from "@/components/asher/HomeTestimonials";
 import { FaithSection } from "@/components/asher/FaithSection";
 import { AtAGlance } from "@/components/asher/AtAGlance";
-import { Philosophy } from "@/components/asher/Philosophy";
 import { BookingCTA } from "@/components/asher/BookingCTA";
 import { ProgressionBar } from "@/components/asher/ProgressionBar";
 import { PlayMode } from "@/components/asher/play/PlayMode";
@@ -57,7 +56,6 @@ export function HomePage({ latestPost }: { latestPost: LatestPost | null }) {
             <StageSection />
             <FaithSection />
             <AtAGlance />
-            <Philosophy />
             <BookingCTA />
           </>
         )}

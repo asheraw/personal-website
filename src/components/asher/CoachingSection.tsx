@@ -2,7 +2,6 @@
 
 import { Mic, PenLine, Camera } from "lucide-react";
 import { Reveal, Eyebrow } from "./primitives";
-import { useTheme } from "./ThemeProvider";
 import { COACHING_INTRO } from "./data";
 
 const TOPICS = [
@@ -19,7 +18,6 @@ const CREDENTIALS = [
 ];
 
 export function CoachingSection() {
-  const { theme } = useTheme();
   return (
     <section
       id="coaching"
@@ -53,13 +51,11 @@ export function CoachingSection() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    theme === "dark"
-                      ? "linear-gradient(180deg, rgba(10,8,7,0.0) 40%, rgba(10,8,7,0.7) 100%)"
-                      : "linear-gradient(180deg, rgba(250,246,238,0.0) 40%, rgba(250,246,238,0.7) 100%)",
+                    "linear-gradient(180deg, rgba(10,8,7,0.0) 40%, rgba(10,8,7,0.7) 100%)",
                 }}
               />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4">
-                <p className="font-mono-stage text-[10px] uppercase tracking-[0.25em] text-spotlight/80">
+                <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-[#f0b865]">
                   Speaking at an event, 2024
                 </p>
               </div>
@@ -69,10 +65,10 @@ export function CoachingSection() {
             <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-amber-faint bg-amber-faint">
               {CREDENTIALS.map((c) => (
                 <div key={c.label} className="bg-stage p-4">
-                  <p className="font-mono-stage text-[9px] uppercase tracking-[0.22em] text-stone/60">
+                  <p className="font-mono-stage text-[13px] uppercase tracking-[0.12em] text-stone">
                     {c.label}
                   </p>
-                  <p className="mt-1 text-sm font-medium text-ivory">{c.value}</p>
+                  <p className="mt-1 text-base font-medium text-ivory">{c.value}</p>
                 </div>
               ))}
             </div>
@@ -80,10 +76,10 @@ export function CoachingSection() {
 
           {/* Text */}
           <Reveal delay={0.1} className="order-1 lg:order-2">
-            <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl">
+            <h2 className="mt-6 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl lg:text-6xl text-balance">
               I Help You Speak With Confidence, as Yourself
             </h2>
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-stone/85 sm:text-lg">
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/85 sm:text-lg">
               {COACHING_INTRO}
             </p>
           </Reveal>
@@ -98,14 +94,11 @@ export function CoachingSection() {
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-spotlight/30 bg-spotlight/5 text-spotlight">
                     <topic.icon size={18} />
                   </div>
-                  <span className="font-mono-stage text-[10px] uppercase tracking-[0.22em] text-stone/40">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
                 </div>
                 <h4 className="font-display text-lg font-semibold text-ivory transition-colors group-hover:text-spotlight">
                   {topic.title}
                 </h4>
-                <p className="mt-2 text-sm leading-relaxed text-stone/75">
+                <p className="mt-2 text-base leading-relaxed text-stone">
                   {topic.body}
                 </p>
               </div>
@@ -116,9 +109,9 @@ export function CoachingSection() {
         <Reveal delay={0.05}>
           <a
             href="/services"
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-xs uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight"
+            className="mt-8 inline-flex items-center gap-2 rounded-full border border-amber-faint px-6 py-3 font-mono-stage text-[13px] uppercase tracking-[0.2em] text-ivory transition-colors hover:border-spotlight/50 hover:text-spotlight"
           >
-            See everything I can help with
+            See all my services
           </a>
         </Reveal>
       </div>
