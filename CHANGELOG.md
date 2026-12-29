@@ -11,6 +11,14 @@ picking up the project cold. For *why* something works the way it does, or what 
 
 ---
 
+## 2026-12-29 — Homepage rebuilt around real stage photos (on `pending-deploy`, not live yet)
+
+- Real photos replace the generic images. New order: hero, Coaching, testimonials, Theatre, Faith, numbers, contact. Copy is in plain first person, small text is bigger, the loading screen is gone, and the hero links to the newest blog post automatically.
+- **Theatre:** "Playing Jesus since 2015" links to each Easter recording by year (none for 2020). "Some of My Roles" shows 12 roles, Jesus first; roles that open YouTube have an external-link icon. Edit both lists in `src/components/asher/data.ts` (`JESUS_RECORDINGS`, `STAGE_PHOTOS`); photos are `public/asher/role-*.jpg`.
+- **Footer (every page):** new tagline, Theatre links that go to different places, Testimonials link, "Singapore · 1984" removed.
+- The homepage refreshes after a scheduled post is published.
+- Checked on localhost at desktop and phone widths. A full production build has not been run yet: do that before merging to `main`.
+
 ## 2026-12-13 — Services page: all original screenshots in the editable list
 
 - The "See the original feedback screenshots" list (Studio draft of the Services page) now holds 115 images: the 26 Nas Academy sheets, 3 live-training chat captures, 5 Bravo day headers and 81 Bravo viewer-comment screenshots. Images are inside a closed `<details>`, so nothing loads until it is opened (verified: 0 image requests closed); once open, thumbnails use `?w=900&auto=format` (~607 KB for all 115).

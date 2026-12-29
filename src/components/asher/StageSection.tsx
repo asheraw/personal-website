@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { Reveal, Eyebrow } from "./primitives";
 import { JESUS_RECORDINGS, STAGE_PHOTOS } from "./data";
 
@@ -44,16 +45,22 @@ export function StageSection() {
           {/* One Reveal for the whole row: per-card ones hide the peeking card that shows phones it swipes. */}
           <Reveal className="-mx-5 flex snap-x scroll-px-5 gap-3 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-x-4 sm:gap-y-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-6">
             {STAGE_PHOTOS.map((p) => {
+              const external = p.href?.startsWith("http");
               const card = (
                 <>
-                  <div className="aspect-square overflow-hidden rounded-2xl border border-amber-faint">
+                  <div className="relative aspect-square overflow-hidden rounded-2xl border border-amber-faint">
                     <img src={p.src} alt={p.alt} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    {external && (
+                      <span className="absolute bottom-2 right-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0a0807]/75 text-[#f5efe4] transition-colors group-hover:text-[#f0b865]">
+                        <ExternalLink size={16} aria-hidden />
+                        <span className="sr-only">Watch on YouTube (opens in a new window)</span>
+                      </span>
+                    )}
                   </div>
                   <p className="mt-3 font-display text-lg font-semibold text-ivory transition-colors group-hover:text-spotlight">{p.role}</p>
                   <p className="mt-0.5 text-base text-stone">{p.production}</p>
                 </>
               );
-              const external = p.href?.startsWith("http");
               return (
                 <div key={p.src} className="w-[38vw] shrink-0 snap-start sm:w-auto">
                   {p.href ? <a href={p.href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined} className="group block">{card}</a> : <div className="group">{card}</div>}

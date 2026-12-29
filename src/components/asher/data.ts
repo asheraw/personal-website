@@ -45,12 +45,12 @@ export const STAGE_PHOTOS: StagePhoto[] = [
   { src: "/asher/role-dylan.jpg", alt: "Asher Aw as Dylan Cheng in knight's armour", role: "Dylan Cheng", production: "The Quest, Christmas 2015", href: "/blog/christmas-2015-the-quest-a-christmas-adventure" },
   { src: "/asher/role-watchmaker.jpg", alt: "Asher Aw as the Watchmaker, with grey hair and round glasses, pointing up beside an alarm clock", role: "The Watchmaker", production: "Christmas 2014", href: "/blog/christmas-2014-12-lines-of-the-watchmaker" },
   { src: "/asher/role-detective-lee.jpg", alt: "Asher Aw as Detective Lee in a scene from a murder mystery", role: "Detective Lee", production: "Drama Fest 2014" },
-  { src: "/asher/role-huat-ge.jpg", alt: "Asher Aw as Huat Ge, laughing, with a scar on his cheek and a goatee", role: "Huat Ge", production: "Father's Day 2014", href: "https://www.youtube.com/watch?v=TmyZERpRtiU&t=700s" },
+  { src: "/asher/role-huat-ge.jpg", alt: "Asher Aw as Huat Ge, laughing, with a scar on his cheek and a goatee", role: "Huat Ge", production: "Father's Day 2014", href: "https://www.youtube.com/watch?v=TmyZERpRtiU" },
   { src: "/asher/role-judas.jpg", alt: "Asher Aw as Judas, clutching a bag of money", role: "Judas", production: "The Third Day, Easter 2014", href: "/blog/my-confession-5-minutes-as-judas" },
-  { src: "/asher/role-max.jpg", alt: "Asher Aw as Max, shouting, in a green jacket with buckles", role: "Max", production: "Christmas at Pooperwick, Christmas 2013", href: "https://www.youtube.com/watch?v=KMJQcxeocIQ&t=420s" },
-  { src: "/asher/role-sme-man.jpg", alt: "Asher Aw as SME Man in a silver coat and tie", role: "SME Man", production: "Mother's Day 2013", href: "https://www.youtube.com/watch?v=WMO9S2RDdOs&t=314s" },
-  { src: "/asher/role-possessed-man.jpg", alt: "Asher Aw as the demon-possessed man, screaming as demons grab him", role: "Demon-Possessed Man", production: "Crossroads, Easter 2013", href: "https://www.youtube.com/watch?v=xJziwF6kOh8&t=420s" },
-  { src: "/asher/role-manager.jpg", alt: "Asher Aw as the hotel Manager in a black suit and gold tie", role: "The Manager", production: "Because It's Christmas, Christmas 2012", href: "https://www.youtube.com/watch?v=MznoBm6cblE&t=165s" },
+  { src: "/asher/role-max.jpg", alt: "Asher Aw as Max, shouting, in a green jacket with buckles", role: "Max", production: "Christmas at Pooperwick, Christmas 2013", href: "https://www.youtube.com/watch?v=KMJQcxeocIQ" },
+  { src: "/asher/role-sme-man.jpg", alt: "Asher Aw as SME Man in a silver coat and tie", role: "SME Man", production: "Mother's Day 2013", href: "https://www.youtube.com/watch?v=WMO9S2RDdOs" },
+  { src: "/asher/role-possessed-man.jpg", alt: "Asher Aw as the demon-possessed man, screaming as demons grab him", role: "Demon-Possessed Man", production: "Crossroads, Easter 2013", href: "https://www.youtube.com/watch?v=xJziwF6kOh8" },
+  { src: "/asher/role-manager.jpg", alt: "Asher Aw as the hotel Manager in a black suit and gold tie", role: "The Manager", production: "Because It's Christmas, Christmas 2012", href: "https://www.youtube.com/watch?v=MznoBm6cblE" },
 ];
 
 // Easter recordings of Asher as Jesus, newest first. No 2020 recording.
