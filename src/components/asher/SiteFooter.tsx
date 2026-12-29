@@ -11,7 +11,7 @@ type StoryNav = { title: string; links: { label: string; href: string }[] };
 const STORY_NAV: StoryNav[] = [
   { title: "Stage", links: [{ label: "Theatre", href: "/#stage" }, { label: "Selected Roles", href: "/#stage" }, { label: "Directing", href: "/#stage" }] },
   { title: "Work with me", links: [{ label: "Coaching", href: "/services#coaching-in-person-or-online" }, { label: "Websites & Marketing", href: "/services#websites-marketing-and-social-media" }, { label: "Speaking & Training", href: "/services#speaking-and-corporate-training" }, { label: "Acting", href: "/services#acting-on-stage" }, { label: "On Camera", href: "/services#acting-on-camera" }, { label: "Consultation", href: "/services#consultation-and-strategising" }, { label: "All Services", href: "/services" }] },
-  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "Two Callings", href: "/#two-callings" }, { label: "Philosophy", href: "/#philosophy" }, { label: "Faith", href: "/#faith" }] },
+  { title: "More", links: [{ label: "Blog", href: "/blog" }, { label: "At a Glance", href: "/#glance" }, { label: "Philosophy", href: "/#philosophy" }, { label: "Faith", href: "/#faith" }] },
   { title: "Connect", links: [{ label: "WhatsApp", href: CONTACT_INFO.whatsappUrl }, { label: "Email", href: `mailto:${CONTACT_INFO.email}` }, { label: "Book a Session", href: "/#contact" }] },
 ];
 

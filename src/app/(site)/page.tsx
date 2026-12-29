@@ -3,12 +3,10 @@
 import { useState, useEffect, useCallback } from "react";
 import { ConfigureSiteChrome, type Mode } from "@/components/asher/SiteChromeConfig";
 import { Hero } from "@/components/asher/Hero";
-import { ThreePillars } from "@/components/asher/ThreePillars";
 import { StageSection } from "@/components/asher/StageSection";
 import { CoachingSection } from "@/components/asher/CoachingSection";
 import { FaithSection } from "@/components/asher/FaithSection";
 import { AtAGlance } from "@/components/asher/AtAGlance";
-import { TwoCallings } from "@/components/asher/TwoCallings";
 import { Philosophy } from "@/components/asher/Philosophy";
 import { BookingCTA } from "@/components/asher/BookingCTA";
 import { ProgressionBar } from "@/components/asher/ProgressionBar";
@@ -51,12 +49,10 @@ export default function Home() {
         ) : (
           <>
             <Hero />
-            <ThreePillars />
             <StageSection />
             <CoachingSection />
             <FaithSection />
             <AtAGlance />
-            <TwoCallings />
             <Philosophy />
             <BookingCTA />
           </>

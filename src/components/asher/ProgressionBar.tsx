@@ -7,14 +7,12 @@ import { WalkingCharacter } from "@/components/asher/WalkingCharacter";
 type Segment = { id: string; label: string; index: string };
 
 const SEGMENTS: Segment[] = [
-  { id: "three-pillars", label: "Premise", index: "00" },
   { id: "stage", label: "Stage", index: "01" },
   { id: "coaching", label: "Coaching", index: "02" },
   { id: "faith", label: "Faith", index: "03" },
   { id: "glance", label: "At a Glance", index: "04" },
-  { id: "two-callings", label: "Two Callings", index: "05" },
-  { id: "philosophy", label: "Philosophy", index: "06" },
-  { id: "contact", label: "Contact", index: "07" },
+  { id: "philosophy", label: "Philosophy", index: "05" },
+  { id: "contact", label: "Contact", index: "06" },
 ];
 
 export function ProgressionBar() {
@@ -25,15 +23,15 @@ export function ProgressionBar() {
   useEffect(() => {
     const onScroll = () => {
       const scrollY = window.scrollY;
-      const premiseEl = document.getElementById("three-pillars");
-      if (!premiseEl) return;
-      const premiseTop = premiseEl.getBoundingClientRect().top;
-      const shouldShow = premiseTop < window.innerHeight - 80;
+      const firstEl = document.getElementById("stage");
+      if (!firstEl) return;
+      const firstTop = firstEl.getBoundingClientRect().top;
+      const shouldShow = firstTop < window.innerHeight - 80;
       setVisible(shouldShow);
       if (!shouldShow) return;
 
       const contactEl = document.getElementById("contact");
-      const startTop = premiseEl.getBoundingClientRect().top + scrollY;
+      const startTop = firstEl.getBoundingClientRect().top + scrollY;
       const endBottom = contactEl
         ? contactEl.getBoundingClientRect().bottom + scrollY
         : document.body.scrollHeight;

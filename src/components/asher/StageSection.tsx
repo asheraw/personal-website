@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Drama, Crown, Users, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Reveal, Eyebrow, StatValue } from "./primitives";
-import { ROLES, STAGE_PHOTOS, STAGE_STATS, STAGE_PILLARS } from "./data";
+import { ROLES, STAGE_PHOTOS, STAGE_STATS } from "./data";
 import { useTheme } from "./ThemeProvider";
 
 export function StageSection() {
@@ -93,17 +93,6 @@ export function StageSection() {
               </Reveal>
             ))}
           </div>
-        </div>
-        <div className="mt-16 grid gap-4 sm:grid-cols-3">
-          {[{ icon: Drama, ...STAGE_PILLARS[0] }, { icon: Crown, ...STAGE_PILLARS[1] }, { icon: Users, ...STAGE_PILLARS[2] }].map((card, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <div className="group h-full rounded-2xl border border-amber-faint bg-stage/40 p-6 transition-all hover:border-spotlight/30 hover:bg-spotlight/[0.03]">
-                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-spotlight/30 bg-spotlight/5 text-spotlight"><card.icon size={18} /></div>
-                <h4 className="font-display text-lg font-semibold text-ivory">{card.title}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-stone/75">{card.body}</p>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>

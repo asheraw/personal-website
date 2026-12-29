@@ -19,7 +19,7 @@ export function BookingCTA() {
       <div className="pointer-events-none absolute inset-0" aria-hidden style={{ background: "radial-gradient(ellipse 60% 70% at 50% 0%, rgba(240,184,101,0.18) 0%, rgba(240,184,101,0.05) 40%, transparent 70%)" }} />
       <div className="pointer-events-none absolute inset-0 bg-noise opacity-[0.06] mix-blend-overlay" aria-hidden />
       <div className="relative mx-auto max-w-[1500px]">
-        <Reveal><Eyebrow index="07" label="Work With Asher" /></Reveal>
+        <Reveal><Eyebrow index="06" label="Work With Asher" /></Reveal>
         <div className="mt-8 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
           <Reveal>
             <h2 className="font-display text-5xl font-semibold leading-[0.98] tracking-[-0.02em] text-ivory sm:text-6xl lg:text-7xl">Let&rsquo;s Chat</h2>
@@ -43,7 +43,7 @@ export function BookingCTA() {
             </div>
             <div className="mt-8 space-y-3">
               {OFFERINGS.map((o, i) => (
-                <motion.a key={o.title} href="#contact" whileHover={{ y: -2 }} className="group flex items-start gap-5 rounded-2xl border border-amber-faint bg-stage/40 p-5 transition-colors hover:border-spotlight/40 hover:bg-spotlight/[0.03]">
+                <motion.a key={o.title} href="/services" whileHover={{ y: -2 }} className="group flex items-start gap-5 rounded-2xl border border-amber-faint bg-stage/40 p-5 transition-colors hover:border-spotlight/40 hover:bg-spotlight/[0.03]">
                   <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-spotlight/30 bg-spotlight/5 text-spotlight"><o.icon size={20} /></div>
                   <div className="flex-1">
                     <h3 className="font-display text-lg font-semibold text-ivory transition-colors group-hover:text-spotlight">{o.title}</h3>

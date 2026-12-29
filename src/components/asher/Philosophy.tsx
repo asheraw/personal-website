@@ -12,7 +12,7 @@ export function Philosophy() {
     >
       <div className="relative mx-auto max-w-[1500px]">
         <Reveal>
-          <Eyebrow index="06" label="Personal Philosophy" />
+          <Eyebrow index="05" label="Personal Philosophy" />
         </Reveal>
 
         <Reveal delay={0.05}>
