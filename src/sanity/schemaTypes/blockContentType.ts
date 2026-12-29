@@ -336,6 +336,7 @@ export const blockContentType = defineType({
               {title: 'Slideshow (auto-advances on its own)', value: 'slideshow'},
               {title: 'Scrolling strip (variable width, auto-scrolls)', value: 'scroll-strip'},
               {title: 'Masonry grid (many photos at once, Pinterest-style)', value: 'masonry'},
+              {title: 'Logo row (client logos on white tiles)', value: 'logos'},
             ],
           },
           // Scrolling strip, not Slideshow -- Asher's own call: he doesn't
@@ -423,7 +424,9 @@ export const blockContentType = defineType({
                 ? 'Scrolling strip'
                 : displayStyle === 'masonry'
                   ? 'Masonry grid'
-                  : 'Carousel';
+                  : displayStyle === 'logos'
+                    ? 'Logo row'
+                    : 'Carousel';
           return {title: `Image ${label} (${extra + 1} photos)`, media};
         },
       },

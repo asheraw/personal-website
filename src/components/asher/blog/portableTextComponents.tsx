@@ -7,6 +7,7 @@ import { urlFor } from "@/sanity/lib/image";
 import { resolveAreas, type ImageArea } from "@/lib/imageAreas";
 import { Accordion } from "@/components/asher/blog/Accordion";
 import { AccordionGroup } from "@/components/asher/blog/AccordionGroup";
+import { LogoRow } from "@/components/asher/blog/LogoRow";
 import { ImageCarousel, type DisplayStyle, type GalleryImage } from "@/components/asher/blog/ImageCarousel";
 import { LineArt } from "@/components/asher/blog/ImageLightbox";
 import { SizedImage, type DisplaySize, type FloatDirection } from "@/components/asher/blog/SizedImage";
@@ -245,6 +246,7 @@ export const postBodyComponents: PortableTextComponents = {
               ...additional,
             ]
           : additional;
+        if (value.displayStyle === "logos") return <LogoRow images={images} />;
         // Matches the schema's own initialValue -- an automatic display
         // style, not one that needs the reader to click through.
         const mode: DisplayStyle =
